@@ -30,9 +30,9 @@ class CourseSummary {
       title: j['title'],
       summary: j['summary'],
       teacherName: j['teacher_name'] as String? ?? '',
-      lessonCount: lessons.isEmpty
-          ? 0
-          : (lessons.first['count'] as num).toInt(),
+      // `lessons(id)`: tabel lessons hanya boleh dibaca per kolom (video &
+      // catatan disembunyikan), jadi `lessons(count)` ditolak database.
+      lessonCount: lessons.length,
     );
   }
 
@@ -107,7 +107,7 @@ class CourseRepository {
       () => _client
           .from('courses')
           .select(
-            'slug, level_id, title, summary, teacher_name, lessons(count)',
+            'slug, level_id, title, summary, teacher_name, lessons(id)',
           )
           .eq('published', true)
           .order('position'),
@@ -123,7 +123,7 @@ class CourseRepository {
       () => _client
           .from('courses')
           .select(
-            'slug, level_id, title, summary, teacher_name, lessons(count)',
+            'slug, level_id, title, summary, teacher_name, lessons(id)',
           )
           .eq('slug', slug),
     );

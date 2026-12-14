@@ -263,7 +263,7 @@ class TryoutRepository {
           'tryout_sections(id, title, minutes, position)',
         )
         .eq('published', true)
-        .order('position');
+        .order('position', ascending: true);
     return [for (final r in rows) TryoutInfo.fromJson(r)];
   }
 

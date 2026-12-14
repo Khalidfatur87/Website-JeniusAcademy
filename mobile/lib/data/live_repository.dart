@@ -60,7 +60,7 @@ class LiveRepository {
         .select(
           'id, level_id, title, description, starts_at, minutes, host_name',
         )
-        .order('starts_at');
+        .order('starts_at', ascending: true);
     return [for (final r in rows) LiveSession.fromJson(r)];
   }
 

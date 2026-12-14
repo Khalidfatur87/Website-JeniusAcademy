@@ -87,8 +87,10 @@ class CourseRepository {
   Future<List<Level>> levels() async {
     final rows = await _rows(
       'levels',
-      () =>
-          _client.from('levels').select('id, name, position').order('position'),
+      () => _client
+          .from('levels')
+          .select('id, name, position')
+          .order('position', ascending: true),
     );
     return [
       for (final r in rows)
@@ -106,11 +108,9 @@ class CourseRepository {
       'courses',
       () => _client
           .from('courses')
-          .select(
-            'slug, level_id, title, summary, teacher_name, lessons(id)',
-          )
+          .select('slug, level_id, title, summary, teacher_name, lessons(id)')
           .eq('published', true)
-          .order('position'),
+          .order('position', ascending: true),
     );
     return [for (final r in rows) CourseSummary.fromJson(r)]
         .where((c) => c.lessonCount > 0)
@@ -122,9 +122,7 @@ class CourseRepository {
       'course.$slug',
       () => _client
           .from('courses')
-          .select(
-            'slug, level_id, title, summary, teacher_name, lessons(id)',
-          )
+          .select('slug, level_id, title, summary, teacher_name, lessons(id)')
           .eq('slug', slug),
     );
     return rows.isEmpty ? null : CourseSummary.fromJson(rows.first);
@@ -137,7 +135,7 @@ class CourseRepository {
           .from('lessons')
           .select('id, title, minutes, free_preview')
           .eq('course_slug', slug)
-          .order('position'),
+          .order('position', ascending: true),
     );
     return [for (final r in rows) LessonSummary.fromJson(r)];
   }

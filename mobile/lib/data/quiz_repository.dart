@@ -121,7 +121,7 @@ class QuizRepository {
         .from('quiz_questions')
         .select('id, prompt, options')
         .eq('course_slug', slug)
-        .order('position');
+        .order('position', ascending: true);
     return [for (final r in rows) QuizQuestion.fromJson(r)];
   }
 

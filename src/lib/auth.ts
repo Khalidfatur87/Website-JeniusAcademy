@@ -30,6 +30,8 @@ export type AuthFailure =
   | "emailNotConfirmed"
   | "alreadyRegistered"
   | "rateLimited"
+  | "captchaRequired"
+  | "captchaFailed"
   | "weakPassword"
   | "sessionMissing"
   | "notConfigured"
@@ -161,6 +163,8 @@ function mapError(error: AuthError): AuthFailure {
     case "over_request_rate_limit":
     case "over_email_send_rate_limit":
       return "rateLimited";
+    case "captcha_failed":
+      return "captchaFailed";
   }
   if (error.name === "AuthSessionMissingError") return "sessionMissing";
   if (error.status === 429) return "rateLimited";
@@ -181,9 +185,11 @@ async function guarded<T extends AuthResult>(run: () => Promise<T>): Promise<T |
   }
 }
 
+/** `captchaToken`: token Turnstile, wajib bila CAPTCHA diaktifkan di Supabase. */
 async function signUp(
   v: { name: string; email: string; password: string },
   locale: string,
+  captchaToken?: string,
 ): Promise<SignUpResult> {
   return guarded<SignUpResult>(async () => {
     const { data, error } = await getClient().auth.signUp({
@@ -192,6 +198,7 @@ async function signUp(
       options: {
         data: { name: v.name },
         emailRedirectTo: callbackUrl(locale, `/${locale}/courses`),
+        captchaToken,
       },
     });
     if (error) return { error: mapError(error) };
@@ -203,9 +210,9 @@ async function signUp(
   });
 }
 
-async function signIn(v: { email: string; password: string }): Promise<AuthResult> {
+async function signIn(v: { email: string; password: string }, captchaToken?: string): Promise<AuthResult> {
   return guarded(async () => {
-    const { error } = await getClient().auth.signInWithPassword(v);
+    const { error } = await getClient().auth.signInWithPassword({ ...v, options: { captchaToken } });
     return error ? { error: mapError(error) } : {};
   });
 }
@@ -220,10 +227,11 @@ async function signInWithGoogle(locale: string): Promise<AuthResult> {
   });
 }
 
-async function sendPasswordReset(email: string, locale: string): Promise<AuthResult> {
+async function sendPasswordReset(email: string, locale: string, captchaToken?: string): Promise<AuthResult> {
   return guarded(async () => {
     const { error } = await getClient().auth.resetPasswordForEmail(email, {
       redirectTo: callbackUrl(locale, `/${locale}/reset-password`),
+      captchaToken,
     });
     return error ? { error: mapError(error) } : {};
   });

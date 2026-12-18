@@ -271,6 +271,8 @@
       "emailNotConfirmed": "Email belum dikonfirmasi. Cek kotak masuk kamu.",
       "alreadyRegistered": "Email ini sudah terdaftar. Silakan masuk.",
       "rateLimited": "Terlalu banyak percobaan. Coba lagi beberapa saat lagi.",
+      "captchaRequired": "Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.",
+      "captchaFailed": "Verifikasi keamanan gagal. Coba lagi.",
       "weakPassword": "Kata sandi terlalu lemah. Gunakan kombinasi yang lebih kuat.",
       "sessionMissing": "Tautan sudah kedaluwarsa. Minta tautan atur ulang yang baru.",
       "notConfigured": "Layanan akun belum dikonfigurasi.",
@@ -945,6 +947,7 @@
     "errors": {
       "invalidCode": "Kode tidak ditemukan atau sudah kedaluwarsa.",
       "ownCode": "Itu kode milik akunmu sendiri.",
+      "rateLimited": "Terlalu banyak kode salah. Coba lagi dalam 1 jam.",
       "generic": "Gagal menautkan. Coba lagi."
     },
     "lastActive": "Terakhir belajar {date}",
@@ -1098,6 +1101,7 @@
     "errors": {
       "invalidCode": "Kode kelas tidak ditemukan.",
       "ownClass": "Kamu guru di kelas ini.",
+      "rateLimited": "Terlalu banyak kode salah. Coba lagi dalam 1 jam.",
       "generic": "Gagal bergabung. Coba lagi."
     },
     "todo": "Tugas",

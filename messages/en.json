@@ -271,6 +271,8 @@
       "emailNotConfirmed": "Email not confirmed yet. Check your inbox.",
       "alreadyRegistered": "This email is already registered. Please log in.",
       "rateLimited": "Too many attempts. Please try again in a moment.",
+      "captchaRequired": "Please complete the security check (CAPTCHA) first.",
+      "captchaFailed": "Security check failed. Please try again.",
       "weakPassword": "Password is too weak. Use a stronger combination.",
       "sessionMissing": "This link has expired. Request a new reset link.",
       "notConfigured": "The account service is not configured.",
@@ -945,6 +947,7 @@
     "errors": {
       "invalidCode": "Code not found or expired.",
       "ownCode": "That's your own account's code.",
+      "rateLimited": "Too many wrong codes. Please try again in an hour.",
       "generic": "Couldn't link. Please try again."
     },
     "lastActive": "Last studied {date}",
@@ -1098,6 +1101,7 @@
     "errors": {
       "invalidCode": "Class code not found.",
       "ownClass": "You teach this class.",
+      "rateLimited": "Too many wrong codes. Please try again in an hour.",
       "generic": "Couldn't join. Please try again."
     },
     "todo": "Assignments",

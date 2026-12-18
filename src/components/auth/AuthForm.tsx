@@ -12,6 +12,7 @@ import {
   type AuthErrors,
   type AuthMode,
 } from "@/lib/validation";
+import { Captcha, captchaSiteKey } from "@/components/auth/Captcha";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { PasswordField } from "@/components/auth/PasswordField";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
@@ -36,6 +37,10 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const [notice, setNotice] = useState("");
   const [failure, setFailure] = useState<AuthFailure | null>(null);
   const [busy, setBusy] = useState(false);
+  // CAPTCHA (bila aktif): token sekali pakai; `captchaRound` membuat ulang widget setelah tiap percobaan.
+  const needsCaptcha = Boolean(captchaSiteKey) && mode !== "reset";
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaRound, setCaptchaRound] = useState(0);
 
   const set = (key: keyof typeof values) => (value: string) =>
     setValues((v) => ({ ...v, [key]: value }));
@@ -53,12 +58,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
     setNotice("");
     setFailure(null);
     if (Object.keys(found).length) return;
+    if (needsCaptcha && !captchaToken) return setFailure("captchaRequired");
 
     const email = values.email.trim();
+    const token = captchaToken ?? undefined;
     setBusy(true);
     try {
       if (mode === "forgot") {
-        const { error } = await auth.sendPasswordReset(email, locale);
+        const { error } = await auth.sendPasswordReset(email, locale, token);
         // Tidak membedakan email terdaftar/tidak (mencegah penelusuran akun).
         return error && error !== "generic"
           ? setFailure(error)
@@ -74,17 +81,18 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
       if (mode === "register") {
         const name = values.name.trim();
-        const res = await auth.signUp({ name, email, password: values.password }, locale);
+        const res = await auth.signUp({ name, email, password: values.password }, locale, token);
         if (res.error) return setFailure(res.error);
         if (res.needsConfirmation) return setNotice(t("checkEmail"));
         return router.push(routes.courses);
       }
 
-      const { error } = await auth.signIn({ email, password: values.password });
+      const { error } = await auth.signIn({ email, password: values.password }, token);
       if (error) return setFailure(error);
       router.push(routes.courses);
     } finally {
       setBusy(false);
+      if (needsCaptcha) setCaptchaRound((n) => n + 1);
     }
   };
 
@@ -167,6 +175,8 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           </Link>
         </div>
       )}
+
+      {needsCaptcha && <Captcha key={captchaRound} onToken={setCaptchaToken} locale={locale} />}
 
       <button type="submit" disabled={busy} className="btn btn-primary btn-lg w-full">
         {submitLabel}

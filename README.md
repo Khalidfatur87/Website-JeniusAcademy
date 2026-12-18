@@ -126,8 +126,19 @@ Isi di Vercel → Settings → Environment Variables (Production). Tanpa variabe
 | `CRON_SECRET` | Tugas terjadwal | String acak; Vercel mengirimkannya otomatis ke route cron. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Email mingguan orang tua (Minggu 18.00 WIB) | Akun resend.com dengan domain terverifikasi, mis. `EMAIL_FROM="JeniusAcademy <laporan@domain-anda.com>"`. |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Pengingat push harian (19.00 WIB) | Buat pasangan kunci: `npx web-push generate-vapid-keys`; `VAPID_SUBJECT="mailto:admin@domain-anda.com"`. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | CAPTCHA login, daftar & lupa kata sandi | Site key Cloudflare Turnstile (gratis). **Urutan aktivasi:** isi variabel ini & deploy dulu, baru aktifkan CAPTCHA di Supabase (Authentication → Attack Protection → Turnstile + secret key). Jika urutannya terbalik, semua login gagal. |
 
 Jadwal cron ada di `vercel.json`.
+
+### Batas percobaan & anti-spam
+
+Browser memanggil Supabase langsung (publishable key bersifat publik), jadi batasnya dipasang di database (migration `*_rate_limits.sql`):
+
+- Kode gabung kelas & kode tautan orang tua: maks. 10 kode **salah** per jam per akun.
+- Komentar diskusi: maks. 5 per menit & 60 per jam per akun (guru/pengelola kelas tidak dibatasi).
+- Ulasan: maks. 3 per 24 jam per akun.
+- Tutor AI: kuota harian per siswa (`siteConfig.ai.dailyLimit`).
+- Login/daftar/email: rate limit bawaan Supabase Auth (atur di dashboard: Authentication → Rate Limits) + CAPTCHA opsional di atas.
 
 ## Migrasi database
 

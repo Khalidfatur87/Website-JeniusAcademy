@@ -14,15 +14,18 @@ export async function createParentCode(): Promise<{ code: string; expiresAt: str
   return { code: data.code as string, expiresAt: data.expires_at as string };
 }
 
-export type RedeemError = "invalidCode" | "ownCode" | "generic";
+export type RedeemError = "invalidCode" | "ownCode" | "rateLimited" | "generic";
 
 export async function redeemParentCode(code: string): Promise<{ name: string } | { error: RedeemError }> {
   const { data, error } = await getClient().rpc("redeem_parent_code", { p_code: code });
   if (error) {
     if (error.message.includes("invalid_code")) return { error: "invalidCode" };
     if (error.message.includes("own_code")) return { error: "ownCode" };
+    if (error.message.includes("rate_limited")) return { error: "rateLimited" };
     return { error: "generic" };
   }
+  // Kode salah / kedaluwarsa dikembalikan sebagai null (agar percobaan gagal tercatat).
+  if (data == null) return { error: "invalidCode" };
   return { name: data as string };
 }
 

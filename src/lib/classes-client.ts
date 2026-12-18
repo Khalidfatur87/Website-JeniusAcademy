@@ -5,15 +5,18 @@ import type { L10n } from "./content";
 
 /** Mode sekolah untuk siswa: gabung dengan kode, tugas, keluar kelas. */
 
-export type JoinError = "invalidCode" | "ownClass" | "generic";
+export type JoinError = "invalidCode" | "ownClass" | "rateLimited" | "generic";
 
 export async function joinClassroom(code: string): Promise<{ name: string } | { error: JoinError }> {
   const { data, error } = await getClient().rpc("join_classroom", { p_code: code });
   if (error) {
     if (error.message.includes("invalid_code")) return { error: "invalidCode" };
     if (error.message.includes("own_class")) return { error: "ownClass" };
+    if (error.message.includes("rate_limited")) return { error: "rateLimited" };
     return { error: "generic" };
   }
+  // Kode salah dikembalikan sebagai nilai (bukan galat) agar percobaan gagal tercatat.
+  if (!data || data.error === "invalid_code") return { error: "invalidCode" };
   return { name: data.name as string };
 }
 

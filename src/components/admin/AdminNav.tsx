@@ -21,6 +21,7 @@ export function AdminNav({ role }: { role: Role }) {
       ? [
           { href: routes.adminSubscriptions, label: t("subscriptions") },
           { href: routes.adminLevels, label: t("levels") },
+          { href: routes.adminPlans, label: t("plans") },
           { href: routes.adminUsers, label: t("users") },
           { href: routes.adminReviews, label: t("reviews") },
         ]

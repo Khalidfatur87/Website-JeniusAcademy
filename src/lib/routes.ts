@@ -32,6 +32,7 @@ export const routes = {
   adminCourse: (slug: string) => `/admin/courses/${slug}`,
   adminStudents: (slug: string) => `/admin/courses/${slug}/students`,
   adminLevels: "/admin/levels",
+  adminPlans: "/admin/plans",
   adminUsers: "/admin/users",
   adminReviews: "/admin/reviews",
   adminStats: "/admin/stats",

@@ -207,7 +207,13 @@
     "feature3": "Latihan soal di setiap bab",
     "feature4": "Belajar dari perangkat apa pun",
     "note": "Pembayaran online belum tersedia. Hubungi kami untuk berlangganan; akses diaktifkan oleh admin.",
-    "tryFree": "Coba pelajaran gratis dulu"
+    "tryFree": "Coba pelajaran gratis dulu",
+    "from": "Mulai",
+    "plansTitle": "Pilihan paket",
+    "planMonths": "{count} bulan",
+    "save": "Hemat {percent}%",
+    "best": "Terbaik",
+    "promoUntil": "Promo sampai {date}"
   },
   "reviews": {
     "title": "Ulasan Siswa",
@@ -371,6 +377,7 @@
       "label": "Menu CMS",
       "courses": "Kelas",
       "levels": "Jenjang & harga",
+      "plans": "Paket & diskon",
       "users": "Pengguna",
       "reviews": "Ulasan",
       "discussions": "Diskusi",
@@ -562,7 +569,10 @@
       "joinUrlInvalid": "Link masuk harus diawali https://",
       "liveNeedsCourse": "Pilih kelas terkait dan isi rekaman dulu.",
       "courseRequired": "Pilih kelas.",
-      "lessonRequired": "Pilih pelajaran."
+      "lessonRequired": "Pilih pelajaran.",
+      "planNameRequired": "Nama paket (Bahasa Indonesia) wajib diisi.",
+      "monthsInvalid": "Durasi harus 1–36 bulan.",
+      "discountInvalid": "Diskon tidak valid: persen 1–100, nominal 1 sampai harga paket."
     },
     "dragToSort": "Seret untuk mengurutkan",
     "materials": {
@@ -733,6 +743,43 @@
       "unarchive": "Aktifkan lagi",
       "delete": "Hapus kelas",
       "confirmDelete": "Hapus kelas {name} beserta tugasnya?"
+    },
+    "plans": {
+      "title": "Paket & diskon",
+      "subtitle": "Atur pilihan paket per jenjang (durasi, harga, diskon, periode promo). Ditampilkan di halaman Paket; pembayaran tetap manual lewat admin.",
+      "basePrice": "harga jenjang {price}/bulan",
+      "empty": "Belum ada paket. Halaman Paket memakai harga jenjang.",
+      "noPaidLevels": "Belum ada jenjang berbayar. Atur harga di menu Jenjang & harga.",
+      "add": "Tambah paket",
+      "create": "Buat paket",
+      "confirmDelete": "Hapus paket \"{name}\"?",
+      "name": "Nama paket",
+      "namePlaceholder": "mis. Bulanan, 6 Bulan, Tahunan",
+      "months": "Durasi (bulan)",
+      "monthsHint": "1–36 bulan.",
+      "price": "Harga normal (Rp)",
+      "priceHint": "Untuk seluruh durasi, sebelum diskon.",
+      "discount": "Diskon",
+      "discountType": "Jenis diskon",
+      "discountNone": "Tanpa diskon",
+      "discountPercent": "Persen (%)",
+      "discountAmount": "Potongan nominal (Rp)",
+      "valuePercent": "Besar diskon (%)",
+      "valueAmount": "Besar potongan (Rp)",
+      "startsAt": "Promo mulai",
+      "endsAt": "Promo berakhir",
+      "periodHint": "Kosongkan untuk berlaku tanpa batas.",
+      "preview": "Harga yang dilihat siswa:",
+      "perMonth": "/bulan",
+      "saving": "Hemat {percent}%",
+      "active": "Aktif (tampil di halaman Paket)",
+      "featured": "Tandai sebagai pilihan terbaik",
+      "status": {
+        "none": "Tanpa diskon",
+        "active": "Promo aktif",
+        "scheduled": "Promo terjadwal",
+        "ended": "Promo berakhir"
+      }
     }
   },
   "access": {

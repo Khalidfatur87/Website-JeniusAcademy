@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  validatePlan,
+  type PlanInput,
   materialPath,
   materialTitle,
   nextLessonId,
@@ -339,5 +341,65 @@ describe("mode sekolah", () => {
     const r = validateAssignment({ ...base, kind: "quiz", lessonId: "l1" });
     expect(r.ok && r.value.lessonId).toBeNull();
     expect(validateAssignment({ ...base, lessonId: "l2", dueAt: "xx" })).toEqual({ ok: false, error: { code: "dateInvalid" } });
+  });
+});
+
+describe("validatePlan", () => {
+  const base: PlanInput = {
+    id: "",
+    levelId: "sma",
+    name: { id: " Bulanan ", en: "" },
+    months: 1,
+    price: 499000,
+    discountType: "none",
+    discountValue: 0,
+    discountStartsAt: null,
+    discountEndsAt: null,
+    featured: false,
+    active: true,
+    position: 0,
+  };
+  const code = (p: Partial<PlanInput>) => {
+    const r = validatePlan({ ...base, ...p });
+    return r.ok ? "ok" : r.error.code;
+  };
+
+  it("input valid dirapikan", () => {
+    const r = validatePlan(base);
+    expect(r.ok && r.value.name.id).toBe("Bulanan");
+  });
+
+  it("jenjang, nama, durasi, harga wajib benar", () => {
+    expect(code({ levelId: " " })).toBe("levelRequired");
+    expect(code({ name: { id: "", en: "Monthly" } })).toBe("planNameRequired");
+    expect(code({ months: 0 })).toBe("monthsInvalid");
+    expect(code({ months: 37 })).toBe("monthsInvalid");
+    expect(code({ months: 1.5 })).toBe("monthsInvalid");
+    expect(code({ price: -1 })).toBe("priceInvalid");
+    expect(code({ price: 10.5 })).toBe("priceInvalid");
+  });
+
+  it("diskon persen 1–100, nominal tidak melebihi harga", () => {
+    expect(code({ discountType: "percent", discountValue: 20 })).toBe("ok");
+    expect(code({ discountType: "percent", discountValue: 0 })).toBe("discountInvalid");
+    expect(code({ discountType: "percent", discountValue: 101 })).toBe("discountInvalid");
+    expect(code({ discountType: "amount", discountValue: 499000 })).toBe("ok");
+    expect(code({ discountType: "amount", discountValue: 500000 })).toBe("discountInvalid");
+  });
+
+  it("tanpa diskon: nilai & periode dikosongkan", () => {
+    const r = validatePlan({ ...base, discountValue: 50, discountEndsAt: "2026-12-31T00:00:00Z" });
+    expect(r.ok && [r.value.discountValue, r.value.discountEndsAt]).toEqual([0, null]);
+  });
+
+  it("periode promo: tanggal valid dan berurutan", () => {
+    const d = { discountType: "percent" as const, discountValue: 10 };
+    expect(code({ ...d, discountStartsAt: "bukan-tanggal" })).toBe("dateInvalid");
+    expect(
+      code({ ...d, discountStartsAt: "2026-12-31T00:00:00Z", discountEndsAt: "2026-12-01T00:00:00Z" }),
+    ).toBe("dateOrder");
+    expect(
+      code({ ...d, discountStartsAt: "2026-12-01T00:00:00Z", discountEndsAt: "2026-12-31T00:00:00Z" }),
+    ).toBe("ok");
   });
 });

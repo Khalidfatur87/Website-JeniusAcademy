@@ -1,5 +1,6 @@
 import { locales } from "@/config/site";
 import type { L10n } from "@/lib/content";
+import type { DiscountType } from "@/lib/plans";
 
 /**
  * VALIDASI INPUT CMS (fungsi murni, dipakai di server action dan dites).
@@ -254,6 +255,78 @@ export function validateLevel(input: LevelInput): Result<LevelInput> {
       featured: Boolean(input.featured),
       subjects,
       color: input.color.toUpperCase(),
+      position: input.position,
+    },
+  };
+}
+
+// ---- paket & diskon (super admin) -------------------------------------------
+
+export type PlanInput = {
+  /** Kosong saat membuat paket baru. */
+  id: string;
+  levelId: string;
+  name: L10n;
+  months: number;
+  price: number;
+  discountType: DiscountType;
+  discountValue: number;
+  discountStartsAt: string | null;
+  discountEndsAt: string | null;
+  featured: boolean;
+  active: boolean;
+  position: number;
+};
+
+export const PLAN_MAX_MONTHS = 36;
+export const PLAN_MAX_PRICE = 100_000_000;
+const PLAN_NAME_MAX = 60;
+
+export function validatePlan(input: PlanInput): Result<PlanInput> {
+  const levelId = input.levelId.trim();
+  if (!levelId) return fail("levelRequired");
+  const name = cleanL10n(input.name);
+  if (!filled(name)) return fail("planNameRequired");
+  if (Object.values(name).some((s) => s.length > PLAN_NAME_MAX)) return fail("titleTooLong");
+  if (!isWholeNumber(input.months) || input.months < 1 || input.months > PLAN_MAX_MONTHS) {
+    return fail("monthsInvalid");
+  }
+  if (!isWholeNumber(input.price) || input.price < 0 || input.price > PLAN_MAX_PRICE) {
+    return fail("priceInvalid");
+  }
+
+  const type: DiscountType = input.discountType;
+  let value = type === "none" ? 0 : input.discountValue;
+  if (type !== "none") {
+    if (!isWholeNumber(value) || value < 1) return fail("discountInvalid");
+    if (type === "percent" && value > 100) return fail("discountInvalid");
+    if (type === "amount" && value > input.price) return fail("discountInvalid");
+  } else {
+    value = 0;
+  }
+
+  const startsAt = type === "none" ? null : input.discountStartsAt;
+  const endsAt = type === "none" ? null : input.discountEndsAt;
+  for (const d of [startsAt, endsAt]) {
+    if (d !== null && Number.isNaN(new Date(d).getTime())) return fail("dateInvalid");
+  }
+  if (startsAt && endsAt && new Date(startsAt) >= new Date(endsAt)) return fail("dateOrder");
+  if (!isWholeNumber(input.position)) return fail("positionInvalid");
+
+  return {
+    ok: true,
+    value: {
+      id: input.id.trim(),
+      levelId,
+      name,
+      months: input.months,
+      price: input.price,
+      discountType: type,
+      discountValue: value,
+      discountStartsAt: startsAt,
+      discountEndsAt: endsAt,
+      featured: Boolean(input.featured),
+      active: Boolean(input.active),
       position: input.position,
     },
   };

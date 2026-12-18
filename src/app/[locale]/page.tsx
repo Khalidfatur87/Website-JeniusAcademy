@@ -10,7 +10,7 @@ import { LevelsSection } from "@/components/home/LevelsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
-import { getLevels } from "@/lib/content-server";
+import { getLevels, getPlans } from "@/lib/content-server";
 import { routes } from "@/lib/routes";
 import { pageAlternates } from "@/lib/seo";
 
@@ -34,7 +34,7 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   const socials = Object.values(siteConfig.socials).filter(Boolean);
-  const levels = await getLevels();
+  const [levels, plans] = await Promise.all([getLevels(), getPlans()]);
 
   return (
     <>
@@ -52,7 +52,7 @@ export default async function HomePage({
       />
       <HeroSection />
       <BenefitsSection />
-      <LevelsSection levels={levels} />
+      <LevelsSection levels={levels} plans={plans} />
       <HowItWorksSection />
       <TestimonialsSection levels={levels} />
       <FaqSection />

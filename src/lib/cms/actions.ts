@@ -19,10 +19,12 @@ import {
   type TryoutSectionInput,
   validateLessons,
   validateLevel,
+  validatePlan,
   validateQuestions,
   type CourseInput,
   type LessonInput,
   type LevelInput,
+  type PlanInput,
   type QuestionInput,
   type ValidationError,
 } from "./validate";
@@ -194,6 +196,44 @@ export async function deleteLevel(id: string): Promise<ActionResult> {
   if (!s) return err("forbidden");
   const { error } = await s.sb.from("levels").delete().eq("id", id);
   if (error) return error.code === "23503" ? err("levelInUse") : dbError(error);
+  refreshSite();
+  return { ok: true };
+}
+
+// ---- paket & diskon (super admin) ------------------------------------------
+
+export async function savePlan(input: PlanInput): Promise<ActionResult> {
+  const s = await superAdmin();
+  if (!s) return err("forbidden");
+  const v = validatePlan(input);
+  if (!v.ok) return { ok: false, error: v.error };
+  const p = v.value;
+  const row = {
+    level_id: p.levelId,
+    name: p.name,
+    months: p.months,
+    price: p.price,
+    discount_type: p.discountType,
+    discount_value: p.discountValue,
+    discount_starts_at: p.discountStartsAt,
+    discount_ends_at: p.discountEndsAt,
+    featured: p.featured,
+    active: p.active,
+    position: p.position,
+  };
+  const { error } = p.id
+    ? await s.sb.from("plans").update(row).eq("id", p.id)
+    : await s.sb.from("plans").insert(row);
+  if (error) return dbError(error);
+  refreshSite();
+  return { ok: true };
+}
+
+export async function deletePlan(id: string): Promise<ActionResult> {
+  const s = await superAdmin();
+  if (!s) return err("forbidden");
+  const { error } = await s.sb.from("plans").delete().eq("id", id);
+  if (error) return dbError(error);
   refreshSite();
   return { ok: true };
 }

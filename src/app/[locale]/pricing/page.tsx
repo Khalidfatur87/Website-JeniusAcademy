@@ -4,7 +4,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { routes } from "@/lib/routes";
 import { pageAlternates } from "@/lib/seo";
 import { PricingCard } from "@/components/pricing/PricingCard";
-import { getLevels } from "@/lib/content-server";
+import { getLevels, getPlans } from "@/lib/content-server";
+import { plansForLevel } from "@/lib/plans";
 
 export const revalidate = 300;
 
@@ -30,7 +31,7 @@ export default async function PricingPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
-  const levels = await getLevels();
+  const [levels, plans] = await Promise.all([getLevels(), getPlans()]);
 
   return (
     <>
@@ -40,7 +41,7 @@ export default async function PricingPage({
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {levels.map((level) => (
             <li key={level.id} className="pt-4">
-              <PricingCard level={level} />
+              <PricingCard level={level} plans={plansForLevel(plans, level.id)} />
             </li>
           ))}
         </ul>

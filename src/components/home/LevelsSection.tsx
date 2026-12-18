@@ -6,9 +6,10 @@ import { tr, type Level } from "@/lib/content";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/format";
+import { levelFromPrice, type Plan } from "@/lib/plans";
 import { routes } from "@/lib/routes";
 
-export function LevelsSection({ levels }: { levels: Level[] }) {
+export function LevelsSection({ levels, plans = [] }: { levels: Level[]; plans?: Plan[] }) {
   const locale = useLocale();
   const t = useTranslations();
 
@@ -37,7 +38,7 @@ export function LevelsSection({ levels }: { levels: Level[] }) {
                   <p className="mt-5 text-sm font-semibold text-brand-ink">
                     {level.price === 0
                       ? t("common.free")
-                      : `${t("levels.from")} ${formatPrice(level.price, locale)}`}
+                      : `${t("levels.from")} ${formatPrice(levelFromPrice(level, plans), locale)}`}
                   </p>
                   <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold transition group-hover:gap-2.5">
                     {t("levels.explore")}

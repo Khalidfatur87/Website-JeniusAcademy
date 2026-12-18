@@ -1,6 +1,7 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import type { Course, L10n, Lesson, Level, QuizQuestion } from "./content";
+import type { DiscountType, Plan } from "./plans";
 import type { TryoutInfo } from "./tryout";
 
 /**
@@ -151,6 +152,57 @@ export const getLevels = cache(async (): Promise<Level[]> => {
   const { data, error } = await sb.from("levels").select(LEVEL_COLUMNS).order("position");
   if (error) throw new Error(`levels: ${error.message}`);
   return (data as LevelRow[]).map(toLevel);
+});
+
+export type PlanRow = {
+  id: string;
+  level_id: string;
+  name: L10n;
+  months: number;
+  price: number;
+  discount_type: DiscountType;
+  discount_value: number;
+  discount_starts_at: string | null;
+  discount_ends_at: string | null;
+  featured: boolean;
+  active: boolean;
+  position: number;
+};
+
+export const PLAN_COLUMNS =
+  "id, level_id, name, months, price, discount_type, discount_value, discount_starts_at, discount_ends_at, featured, active, position";
+
+export const toPlan = (r: PlanRow): Plan => ({
+  id: r.id,
+  levelId: r.level_id,
+  name: r.name,
+  months: r.months,
+  price: r.price,
+  discountType: r.discount_type,
+  discountValue: r.discount_value,
+  discountStartsAt: r.discount_starts_at,
+  discountEndsAt: r.discount_ends_at,
+  featured: r.featured,
+  active: r.active,
+  position: r.position,
+});
+
+/** Paket langganan yang aktif (RLS hanya mengembalikan paket aktif untuk publik). */
+export const getPlans = cache(async (): Promise<Plan[]> => {
+  const sb = publicClient();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("plans")
+    .select(PLAN_COLUMNS)
+    .eq("active", true)
+    .order("position")
+    .order("months");
+  // Tabel belum ada (migration belum diterapkan): halaman paket memakai harga jenjang.
+  if (error) {
+    if (error.code === "42P01" || error.code === "PGRST205") return [];
+    throw new Error(`plans: ${error.message}`);
+  }
+  return (data as PlanRow[]).map(toPlan);
 });
 
 /** Semua kelas yang sudah terbit, beserta pelajaran dan jumlah soal kuis. */

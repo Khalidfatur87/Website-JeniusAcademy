@@ -1,5 +1,13 @@
 import type { L10n, Level, Role } from "@/lib/content";
-import { LEVEL_COLUMNS, toLevel, type LevelRow } from "@/lib/content-server";
+import {
+  LEVEL_COLUMNS,
+  PLAN_COLUMNS,
+  toLevel,
+  toPlan,
+  type LevelRow,
+  type PlanRow,
+} from "@/lib/content-server";
+import type { Plan } from "@/lib/plans";
 import { getViewer, type Viewer } from "./session";
 
 /** Kueri CMS: memakai sesi pengguna (RLS berlaku), hanya dipanggil dari halaman /admin. */
@@ -155,6 +163,18 @@ export async function listLevels(sb: Sb): Promise<AdminLevel[]> {
   const { data, error } = await sb.from("levels").select(LEVEL_COLUMNS).order("position");
   if (error) throw new Error(error.message);
   return (data as LevelRow[]).map((r) => ({ ...toLevel(r), position: r.position }));
+}
+
+/** Semua paket, termasuk yang nonaktif (khusus super admin, dijaga RLS). */
+export async function listPlans(sb: Sb): Promise<Plan[]> {
+  const { data, error } = await sb
+    .from("plans")
+    .select(PLAN_COLUMNS)
+    .order("level_id")
+    .order("position")
+    .order("months");
+  if (error) throw new Error(error.message);
+  return (data as PlanRow[]).map(toPlan);
 }
 
 export type AdminUser = {

@@ -207,7 +207,13 @@
     "feature3": "Practice questions in every chapter",
     "feature4": "Learn from any device",
     "note": "Online payment isn't available yet. Contact us to subscribe; an admin will activate your access.",
-    "tryFree": "Try the free lessons first"
+    "tryFree": "Try the free lessons first",
+    "from": "From",
+    "plansTitle": "Plan options",
+    "planMonths": "{count, plural, =1 {1 month} other {# months}}",
+    "save": "Save {percent}%",
+    "best": "Best value",
+    "promoUntil": "Promo until {date}"
   },
   "reviews": {
     "title": "Student Reviews",
@@ -371,6 +377,7 @@
       "label": "CMS menu",
       "courses": "Classes",
       "levels": "Levels & pricing",
+      "plans": "Plans & discounts",
       "users": "Users",
       "reviews": "Reviews",
       "discussions": "Discussions",
@@ -562,7 +569,10 @@
       "joinUrlInvalid": "The join link must start with https://",
       "liveNeedsCourse": "Choose a related course and add the recording first.",
       "courseRequired": "Choose a course.",
-      "lessonRequired": "Choose a lesson."
+      "lessonRequired": "Choose a lesson.",
+      "planNameRequired": "Plan name (Indonesian) is required.",
+      "monthsInvalid": "Duration must be 1–36 months.",
+      "discountInvalid": "Invalid discount: percent 1–100, amount from 1 up to the plan price."
     },
     "dragToSort": "Drag to reorder",
     "materials": {
@@ -733,6 +743,43 @@
       "unarchive": "Reactivate",
       "delete": "Delete class",
       "confirmDelete": "Delete {name} and its assignments?"
+    },
+    "plans": {
+      "title": "Plans & discounts",
+      "subtitle": "Set the plan options per level (duration, price, discount, promo period). Shown on the Plans page; payment stays manual through the admin.",
+      "basePrice": "level price {price}/month",
+      "empty": "No plans yet. The Plans page uses the level price.",
+      "noPaidLevels": "No paid levels yet. Set prices under Levels & pricing.",
+      "add": "Add plan",
+      "create": "Create plan",
+      "confirmDelete": "Delete plan \"{name}\"?",
+      "name": "Plan name",
+      "namePlaceholder": "e.g. Monthly, 6 Months, Yearly",
+      "months": "Duration (months)",
+      "monthsHint": "1–36 months.",
+      "price": "Regular price (IDR)",
+      "priceHint": "For the whole duration, before discount.",
+      "discount": "Discount",
+      "discountType": "Discount type",
+      "discountNone": "No discount",
+      "discountPercent": "Percent (%)",
+      "discountAmount": "Fixed amount (IDR)",
+      "valuePercent": "Discount (%)",
+      "valueAmount": "Amount off (IDR)",
+      "startsAt": "Promo starts",
+      "endsAt": "Promo ends",
+      "periodHint": "Leave empty for no limit.",
+      "preview": "Price students see:",
+      "perMonth": "/month",
+      "saving": "Save {percent}%",
+      "active": "Active (shown on the Plans page)",
+      "featured": "Mark as best value",
+      "status": {
+        "none": "No discount",
+        "active": "Promo active",
+        "scheduled": "Promo scheduled",
+        "ended": "Promo ended"
+      }
     }
   },
   "access": {

@@ -3,12 +3,20 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TryoutRunner } from "@/components/tryout/TryoutRunner";
 import { tr } from "@/lib/content";
-import { getTryout } from "@/lib/content-server";
+import { getTryout, getTryouts } from "@/lib/content-server";
+import { routing } from "@/i18n/routing";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-// Sama dengan halaman try-out lain: tanpa ini data try-out di-cache tanpa batas waktu.
+// Sama dengan halaman detail try-out: dibangun statis lalu diperbarui tiap 5 menit.
+// Tanpa generateStaticParams halaman ini dirender ulang (dan query ke Supabase) di setiap request.
+// Aman di-cache: hanya info publik try-out; soal dimuat di browser lewat RPC start_tryout.
 export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const tryouts = await getTryouts();
+  return routing.locales.flatMap((locale) => tryouts.map((x) => ({ locale, slug: x.slug })));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;

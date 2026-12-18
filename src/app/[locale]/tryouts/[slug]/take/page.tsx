@@ -7,6 +7,9 @@ import { getTryout } from "@/lib/content-server";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+// Sama dengan halaman try-out lain: tanpa ini data try-out di-cache tanpa batas waktu.
+export const revalidate = 300;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const x = await getTryout(slug);

@@ -6,7 +6,7 @@ import { LessonDiscussion } from "@/components/discussion/LessonDiscussion";
 import { TutorChat } from "@/components/tutor/TutorChat";
 import { useAuth } from "@/lib/auth";
 import { tr, type Course, type LessonContent } from "@/lib/content";
-import { fetchLessonContent } from "@/lib/lesson-content";
+import { loadLessonContent, peekLessonContent } from "@/lib/lesson-content";
 import { LessonControls } from "./LessonControls";
 import { LessonMaterials } from "./LessonMaterials";
 import { LockedLesson } from "./LockedLesson";
@@ -33,21 +33,24 @@ export function LessonPlayer({
   const lesson = course.lessons[index];
   const title = tr(lesson.title, locale);
   // Muat ulang saat pelajaran atau pengguna berganti (mis. setelah login).
-  const key = `${course.slug}/${lesson.id}/${user?.id ?? "guest"}`;
+  const userId = user?.id ?? null;
+  const key = `${course.slug}/${lesson.id}/${userId ?? "guest"}`;
   const [state, setState] = useState<State | null>(null);
+  // Pelajaran yang pernah dibuka (masih di cache) langsung tampil tanpa skeleton.
+  const cached = ready ? peekLessonContent(course.slug, lesson.id, userId) : undefined;
 
   useEffect(() => {
     if (!ready) return;
     let alive = true;
-    fetchLessonContent(course.slug, lesson.id)
+    loadLessonContent(course.slug, lesson.id, userId)
       .then((content) => alive && setState({ key, content }))
       .catch(() => alive && setState({ key, error: true }));
     return () => {
       alive = false;
     };
-  }, [ready, key, course.slug, lesson.id]);
+  }, [ready, key, course.slug, lesson.id, userId]);
 
-  const current = state?.key === key ? state : null;
+  const current = state?.key === key ? state : cached ? { key, content: cached } : null;
   const content = current && !("error" in current) ? current.content : null;
   const notes = content?.access ? tr(content.notes, locale) : "";
 

@@ -33,7 +33,7 @@ describe("buildIcs", () => {
   });
 });
 
-// Kasus uji bersama dengan aplikasi mobile (mobile/test/domain/live_test.dart).
+// Kasus uji bersama dengan aplikasi mobile (jenius-academy-mobile: test/domain/live_test.dart).
 describe("kasus uji bersama (shared/fixtures/live.json)", () => {
   it.each(shared.livePhase)("livePhase pada $now", ({ now, expected }) => {
     expect(livePhase(shared.startsAt, shared.minutes, new Date(now))).toBe(expected);

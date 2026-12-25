@@ -51,7 +51,7 @@ describe("badges", () => {
   });
 });
 
-// Kasus uji bersama dengan aplikasi mobile (mobile/test/domain/gamification_test.dart).
+// Kasus uji bersama dengan aplikasi mobile (jenius-academy-mobile: test/domain/gamification_test.dart).
 
 describe("kasus uji bersama (shared/fixtures/gamification.json)", () => {
   const empty: AchievementStats = {

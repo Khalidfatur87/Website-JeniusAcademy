@@ -57,7 +57,7 @@ describe("weakestSections", () => {
   });
 });
 
-// Kasus uji bersama dengan aplikasi mobile (mobile/test/domain/tryout_test.dart).
+// Kasus uji bersama dengan aplikasi mobile (jenius-academy-mobile: test/domain/tryout_test.dart).
 describe("kasus uji bersama (shared/fixtures/tryout.json)", () => {
   const at = (m: number, s: number) => new Date(Date.parse(shared.start) + m * 60_000 + s * 1000);
   it.each(shared.currentSection)("currentSection #%#", ({ atMinutes, atSeconds, finishedThrough, expected }) => {

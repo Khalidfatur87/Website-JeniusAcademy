@@ -58,7 +58,7 @@ describe("attemptPercent & bestAttempt", () => {
   });
 });
 
-// Kasus uji bersama dengan aplikasi mobile (mobile/test/domain/quiz_test.dart).
+// Kasus uji bersama dengan aplikasi mobile (jenius-academy-mobile: test/domain/quiz_test.dart).
 describe("kasus uji bersama (shared/fixtures/quiz.json)", () => {
   it.each(shared.attemptPercent)("attemptPercent($score/$total)", ({ score, total, expected }) => {
     expect(attemptPercent({ score, total })).toBe(expected);

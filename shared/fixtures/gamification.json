@@ -1,5 +1,5 @@
 {
-  "_note": "Kasus uji bersama website (src/lib/gamification.test.ts) dan aplikasi (mobile/test/domain/gamification_test.dart). Jika aturan berubah, ubah di sini dan kedua implementasi harus tetap lolos.",
+  "_note": "Kasus uji bersama website (src/lib/gamification.test.ts) dan aplikasi (jenius-academy-mobile: test/domain/gamification_test.dart). Jika aturan berubah, ubah di sini dan kedua implementasi harus tetap lolos.",
   "xpForLevel": [
     { "level": 1, "xp": 0 },
     { "level": 2, "xp": 100 },

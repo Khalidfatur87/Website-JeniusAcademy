@@ -1,5 +1,5 @@
 {
-  "_note": "Kasus uji bersama website (src/lib/tryout.test.ts) dan aplikasi (mobile/test/domain/tryout_test.dart).",
+  "_note": "Kasus uji bersama website (src/lib/tryout.test.ts) dan aplikasi (jenius-academy-mobile: test/domain/tryout_test.dart).",
   "sections": [{ "minutes": 10 }, { "minutes": 5 }, { "minutes": 20 }],
   "start": "2026-11-20T10:00:00Z",
   "currentSection": [

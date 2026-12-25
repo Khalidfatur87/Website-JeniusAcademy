@@ -1,5 +1,5 @@
 {
-  "_note": "Kasus uji bersama website (src/lib/quiz.test.ts) dan aplikasi (mobile/test/domain/quiz_test.dart).",
+  "_note": "Kasus uji bersama website (src/lib/quiz.test.ts) dan aplikasi (jenius-academy-mobile: test/domain/quiz_test.dart).",
   "attemptPercent": [
     { "score": 1, "total": 3, "expected": 33 },
     { "score": 4, "total": 4, "expected": 100 },

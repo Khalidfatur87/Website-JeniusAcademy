@@ -1,5 +1,5 @@
 {
-  "_note": "Kasus uji bersama website (src/lib/live.test.ts) dan aplikasi (mobile/test/domain/live_test.dart).",
+  "_note": "Kasus uji bersama website (src/lib/live.test.ts) dan aplikasi (jenius-academy-mobile: test/domain/live_test.dart).",
   "startsAt": "2026-11-22T12:00:00Z",
   "minutes": 60,
   "livePhase": [

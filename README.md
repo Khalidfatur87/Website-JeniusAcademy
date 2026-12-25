@@ -6,7 +6,7 @@ Situs statis versi lama (HTML/CSS/JS) masih ada di riwayat git, commit `2614882`
 
 ## Aplikasi Android
 
-Aplikasi Flutter untuk siswa ada di [`mobile/`](mobile/README.md) (memakai Supabase yang sama). Rencana: [`docs/MOBILE_PLAN.md`](docs/MOBILE_PLAN.md).
+Aplikasi Flutter untuk siswa ada di repo terpisah: [jenius-academy-mobile](https://github.com/Khalidfatur87/jenius-academy-mobile) (memakai Supabase yang sama; migration dan cron notifikasinya tetap di repo ini).
 
 ## Menjalankan
 

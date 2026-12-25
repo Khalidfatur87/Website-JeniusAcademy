@@ -1,0 +1,693 @@
+{
+  "@@locale": "id",
+  "appName": "JeniusAcademy",
+  "tabHome": "Beranda",
+  "tabCourses": "Kelas",
+  "tabPractice": "Latihan",
+  "tabLeaderboard": "Peringkat",
+  "tabProfile": "Profil",
+  "email": "Email",
+  "password": "Kata sandi",
+  "name": "Nama lengkap",
+  "login": "Masuk",
+  "register": "Daftar",
+  "logout": "Keluar",
+  "loginTitle": "Selamat datang kembali",
+  "loginSubtitle": "Masuk untuk melanjutkan belajar.",
+  "registerTitle": "Buat akun",
+  "registerSubtitle": "Gratis, cukup satu menit.",
+  "forgotPassword": "Lupa kata sandi?",
+  "forgotTitle": "Atur ulang kata sandi",
+  "forgotSubtitle": "Kami kirim tautan ke email Anda. Kata sandi baru dibuat di website.",
+  "sendLink": "Kirim tautan",
+  "linkSent": "Tautan sudah dikirim. Periksa email Anda.",
+  "noAccount": "Belum punya akun? Daftar",
+  "haveAccount": "Sudah punya akun? Masuk",
+  "checkEmail": "Akun dibuat. Buka email Anda untuk konfirmasi, lalu masuk.",
+  "errRequired": "Wajib diisi",
+  "errEmail": "Email tidak valid",
+  "errPasswordShort": "Minimal 8 karakter",
+  "errInvalidCredentials": "Email atau kata sandi salah.",
+  "errEmailNotConfirmed": "Email belum dikonfirmasi. Periksa kotak masuk Anda.",
+  "errAlreadyRegistered": "Email ini sudah terdaftar.",
+  "errWeakPassword": "Kata sandi terlalu lemah.",
+  "errRateLimited": "Terlalu banyak percobaan. Coba lagi sebentar lagi.",
+  "errGeneric": "Terjadi kesalahan. Periksa koneksi lalu coba lagi.",
+  "retry": "Coba lagi",
+  "hello": "Halo, {name}!",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpToNext": "{current}/{needed} XP ke level berikutnya",
+  "@xpToNext": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "xpWeek": "XP minggu ini",
+  "lessonsDone": "Pelajaran selesai",
+  "bestStreak": "Streak terbaik",
+  "days": "{count} hari",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgesTitle": "Lencana",
+  "coursesTitle": "Kelas",
+  "allLevels": "Semua",
+  "noCourses": "Belum ada kelas.",
+  "teacher": "Pengajar: {name}",
+  "@teacher": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonCount": "{count} pelajaran",
+  "@lessonCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutes": "{count} menit",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "freePreview": "Gratis",
+  "comingSoon": "Segera hadir",
+  "comingSoonBody": "Fitur ini sedang dibuat. Sementara itu, gunakan versi website.",
+  "language": "Bahasa",
+  "notConfiguredTitle": "Aplikasi belum dikonfigurasi",
+  "notConfiguredBody": "Jalankan dengan --dart-define-from-file=env.json (salin dari env.example.json, isi URL dan kunci Supabase).",
+  "badgeFirstLesson": "Langkah pertama",
+  "badgeFirstLessonHow": "Selesaikan 1 pelajaran",
+  "badgeTenLessons": "Rajin belajar",
+  "badgeTenLessonsHow": "Selesaikan 10 pelajaran",
+  "badgeFiftyLessons": "Pembelajar sejati",
+  "badgeFiftyLessonsHow": "Selesaikan 50 pelajaran",
+  "badgePerfectQuiz": "Nilai sempurna",
+  "badgePerfectQuizHow": "Dapat skor 100% di satu kuis",
+  "badgeStreak7": "Seminggu penuh",
+  "badgeStreak7How": "Belajar 7 hari berturut-turut",
+  "badgeStreak30": "Sebulan penuh",
+  "badgeStreak30How": "Belajar 30 hari berturut-turut",
+  "badgeFirstCertificate": "Lulus kelas",
+  "badgeFirstCertificateHow": "Dapatkan sertifikat pertama",
+  "badgeThreeCertificates": "Kolektor sertifikat",
+  "badgeThreeCertificatesHow": "Dapatkan 3 sertifikat",
+  "badgeTryoutTaker": "Pejuang try-out",
+  "badgeTryoutTakerHow": "Serahkan 1 try-out",
+  "badgePractice50": "Tak kenal menyerah",
+  "badgePractice50How": "Jawab benar 50 soal latihan",
+  "allTime": "Sepanjang waktu",
+  "markDone": "Tandai selesai",
+  "markUndone": "Tandai belum selesai",
+  "nextLesson": "Pelajaran berikutnya",
+  "previousLesson": "Sebelumnya",
+  "finishedCourse": "Kelas selesai",
+  "completed": "Selesai",
+  "lessonNotes": "Catatan pelajaran",
+  "lessonMaterials": "Materi pendukung",
+  "downloadFailed": "File tidak bisa dibuka. Coba lagi.",
+  "videoUnavailable": "Video untuk pelajaran ini belum tersedia.",
+  "saveFailed": "Gagal menyimpan. Periksa koneksi lalu coba lagi.",
+  "lockedTitle": "Pelajaran ini khusus pelanggan",
+  "lockedText": "Video, catatan, dan materi pelajaran ini terbuka untuk pelanggan paket jenjangnya. Pelajaran bertanda Gratis bisa ditonton tanpa berlangganan.",
+  "openOnWebsite": "Lihat di website",
+  "completedOf": "{done} dari {total} pelajaran selesai",
+  "startCourse": "Mulai belajar",
+  "resumeCourse": "Lanjutkan belajar",
+  "reviewCourse": "Ulangi kelas",
+  "lessonList": "Daftar pelajaran",
+  "@completedOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "next": "Berikutnya",
+  "quizTitle": "Kuis",
+  "takeQuiz": "Kerjakan kuis",
+  "retakeQuiz": "Ulangi kuis",
+  "quizBest": "Skor terbaik: {score}/{total}",
+  "quizCount": "{count} soal latihan",
+  "questionNumber": "Soal {number}",
+  "quizProgress": "{answered} dari {total} soal terjawab",
+  "checkAnswers": "Periksa jawaban",
+  "correct": "Benar",
+  "wrong": "Salah",
+  "explanation": "Pembahasan",
+  "yourScore": "Skor kamu",
+  "scoreLine": "{score} dari {total} benar",
+  "verdictGreat": "Sempurna! Kamu menguasai materi ini.",
+  "verdictGood": "Bagus! Tinggal sedikit lagi.",
+  "verdictReview": "Yuk tinjau lagi materinya, lalu coba lagi.",
+  "backToCourse": "Kembali ke kelas",
+  "submitFailed": "Jawaban gagal dikirim. Periksa koneksi lalu coba lagi.",
+  "quizNoAccess": "Kuis ini khusus pelanggan paket jenjangnya.",
+  "certificateTitle": "Sertifikat",
+  "viewCertificate": "Lihat sertifikat",
+  "claimCertificate": "Ambil sertifikat",
+  "reqLessons": "Selesaikan semua pelajaran ({done}/{total})",
+  "reqQuiz": "Raih skor kuis minimal {percent}%",
+  "certNotComplete": "Selesaikan semua pelajaran terlebih dahulu.",
+  "certQuizRequired": "Skor kuis terbaikmu belum mencapai {percent}%.",
+  "certNoAccess": "Kamu belum punya akses ke kelas ini.",
+  "certGeneric": "Sertifikat gagal dibuat. Coba lagi.",
+  "certHeading": "Sertifikat Penyelesaian",
+  "presentedTo": "Diberikan kepada",
+  "forCompleting": "atas keberhasilan menyelesaikan kelas",
+  "certQuizScore": "Skor kuis: {score}/{total} ({percent}%)",
+  "issuedOn": "Tanggal terbit",
+  "certCode": "Kode sertifikat",
+  "printOnWebsite": "Cetak / simpan PDF di website",
+  "copyVerifyLink": "Salin tautan verifikasi",
+  "linkCopied": "Tautan disalin",
+  "myCertificates": "Sertifikat saya",
+  "noCertificates": "Belum ada sertifikat. Selesaikan kelas untuk mendapatkannya.",
+  "@quizBest": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@quizCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@questionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@quizProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLine": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@reqLessons": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@reqQuiz": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@certQuizRequired": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@certQuizScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "editName": "Ubah nama",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "changePhoto": "Ganti foto",
+  "choosePhoto": "Pilih dari galeri",
+  "removePhoto": "Hapus foto",
+  "weeklyGoal": "Target mingguan",
+  "weeklyGoalValue": "{count} pelajaran per minggu",
+  "showOnLeaderboard": "Tampilkan nama di peringkat",
+  "showOnLeaderboardHint": "Jika dimatikan, namamu tidak terlihat oleh siswa lain.",
+  "errNameRequired": "Nama wajib diisi.",
+  "errNameTooLong": "Nama maksimal 80 karakter.",
+  "errFileType": "Gunakan foto PNG, JPG, atau WEBP.",
+  "errFileSize": "Ukuran foto maksimal 2 MB.",
+  "saved": "Tersimpan",
+  "@weeklyGoalValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceTitle": "Latihan pintar",
+  "practiceSubtitle": "Soal kuis yang pernah salah muncul lagi di waktu yang tepat sampai kamu menguasainya.",
+  "practiceDue": "{count} soal siap diulang",
+  "practiceIntro": "Satu sesi berisi sampai 10 soal. Benar → muncul lagi beberapa hari kemudian; salah → besok.",
+  "practiceNothingDue": "Tidak ada soal untuk diulang sekarang",
+  "practiceNothingTracked": "Kerjakan kuis di kelas mana pun. Soal yang salah otomatis masuk ke sini.",
+  "practiceNextDue": "Soal berikutnya muncul {date}.",
+  "practiceBrowse": "Jelajahi kelas",
+  "practiceStart": "Mulai latihan",
+  "practiceAgain": "Latihan lagi",
+  "practiceProgress": "Soal {current} dari {total}",
+  "practiceCheck": "Periksa",
+  "practiceCorrect": "Benar!",
+  "practiceWrong": "Belum tepat.",
+  "practiceMastered": "Dikuasai! Soal ini keluar dari antrean.",
+  "practiceDone": "Sesi selesai",
+  "practiceScore": "{correct} dari {total} benar.",
+  "practiceMasteredCount": "{count} soal dikuasai.",
+  "@practiceDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@practiceNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@practiceProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@practiceScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@practiceMasteredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tryoutTitle": "Try-out UTBK",
+  "tryoutSubtitle": "Latihan ujian bertimer per subtes, lengkap dengan skor, peringkat, dan pembahasan.",
+  "tryoutEmpty": "Belum ada try-out yang dibuka.",
+  "tryoutSectionCount": "{count} subtes",
+  "tryoutTotalTime": "Total waktu {count} menit",
+  "tryoutOpensAt": "Dibuka {date}",
+  "tryoutClosesAt": "Ditutup {date}",
+  "tryoutWindowOpen": "Dibuka",
+  "tryoutWindowUpcoming": "Segera dibuka",
+  "tryoutWindowClosed": "Sudah ditutup",
+  "tryoutSections": "Subtes",
+  "tryoutRule1": "Subtes dikerjakan berurutan dengan waktu masing-masing; subtes yang sudah lewat tidak bisa dibuka lagi.",
+  "tryoutRule2": "Jawaban tersimpan otomatis. Jika koneksi terputus, buka lagi try-out ini untuk melanjutkan.",
+  "tryoutRule3": "Waktu habis = jawaban otomatis diserahkan. Hanya satu kali percobaan yang dihitung untuk peringkat.",
+  "tryoutStart": "Mulai try-out",
+  "tryoutContinue": "Lanjutkan try-out",
+  "tryoutDone": "Selesai",
+  "tryoutOneAttempt": "Kamu hanya punya satu kesempatan. Pastikan koneksi stabil sebelum mulai.",
+  "tryoutSectionOf": "Subtes {current} dari {total}",
+  "tryoutAnsweredOf": "{answered} dari {total} terjawab",
+  "tryoutSaving": "Menyimpan…",
+  "tryoutSaved": "Tersimpan",
+  "tryoutSaveFailed": "Gagal menyimpan, akan dicoba lagi",
+  "tryoutNextSection": "Lanjut subtes berikutnya",
+  "tryoutSubmit": "Serahkan jawaban",
+  "tryoutConfirmNext": "Lanjut ke subtes berikutnya? Kamu tidak bisa kembali ke subtes ini. Soal kosong: {count}.",
+  "tryoutConfirmSubmit": "Serahkan semua jawaban sekarang? Jawaban tidak bisa diubah lagi. Soal kosong: {count}.",
+  "tryoutSubmitting": "Menyerahkan jawaban…",
+  "tryoutErrNoAccess": "Try-out ini termasuk paket berbayar. Berlangganan untuk mengerjakannya.",
+  "tryoutErrClosed": "Try-out ini sedang tidak dibuka.",
+  "tryoutErrNotSignedIn": "Masuk dulu untuk mengerjakan try-out.",
+  "tryoutErrGeneric": "Try-out gagal dimuat. Coba lagi.",
+  "tryoutYourResult": "Hasil kamu",
+  "tryoutRank": "Peringkat {rank} dari {participants}",
+  "tryoutFocus": "Perlu dipelajari lagi",
+  "tryoutAllGood": "Semua subtes sudah bagus. Pertahankan!",
+  "tryoutPerSection": "Skor per subtes",
+  "tryoutAverage": "rata-rata peserta {percent}%",
+  "tryoutReview": "Pembahasan",
+  "tryoutUnanswered": "Tidak dijawab",
+  "tryoutLeaderboard": "Peringkat peserta",
+  "tryoutLeaderboardEmpty": "Belum ada peserta yang menyerahkan jawaban.",
+  "tryoutHiddenName": "Peserta",
+  "tryoutYou": "kamu",
+  "tryoutSubmittedOn": "Diserahkan {date}",
+  "continueAction": "Lanjut",
+  "quickLinks": "Fitur lainnya",
+  "liveTitle": "Kelas live",
+  "classesTitle": "Kelas sekolah",
+  "@tryoutSectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutTotalTime": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutOpensAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@tryoutClosesAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@tryoutSectionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutAnsweredOf": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutConfirmNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutConfirmSubmit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "participants": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutAverage": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@tryoutSubmittedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "discussionTitle": "Diskusi",
+  "discussionAsk": "Tulis pertanyaanmu tentang pelajaran ini…",
+  "discussionReplyHint": "Tulis jawaban…",
+  "discussionReply": "Balas",
+  "discussionEmpty": "Belum ada pertanyaan. Jadilah yang pertama bertanya.",
+  "discussionFailed": "Gagal mengirim. Coba lagi.",
+  "discussionDelete": "Hapus",
+  "discussionConfirmDelete": "Hapus tulisan ini?",
+  "discussionTeacher": "Pengajar",
+  "discussionReplyingTo": "Membalas {name}",
+  "discussionOpen": "Diskusi pelajaran",
+  "send": "Kirim",
+  "@discussionReplyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSubtitle": "Belajar langsung bersama pengajar. Rekamannya bisa ditonton lagi.",
+  "liveUpcoming": "Jadwal mendatang",
+  "liveNoUpcoming": "Belum ada jadwal kelas live.",
+  "livePast": "Rekaman sebelumnya",
+  "liveHost": "Bersama {name}",
+  "livePhaseUpcoming": "Akan datang",
+  "livePhaseSoon": "Segera dimulai",
+  "livePhaseLive": "Sedang berlangsung",
+  "livePhaseEnded": "Selesai",
+  "liveAddToCalendar": "Tambah ke kalender",
+  "liveJoin": "Masuk kelas live",
+  "liveLinkLater": "Tombol masuk muncul 15 menit sebelum kelas dimulai.",
+  "liveLocked": "Kelas live ini khusus pelanggan paket jenjangnya.",
+  "liveRecording": "Rekaman",
+  "liveNoRecording": "Rekaman belum tersedia.",
+  "@liveHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "classesSubtitle": "Gabung kelas dari gurumu dan kerjakan tugasnya di sini.",
+  "classesCode": "Kode kelas dari guru",
+  "classesJoin": "Gabung",
+  "classesJoined": "Berhasil bergabung ke {name}.",
+  "classesErrInvalid": "Kode kelas tidak ditemukan.",
+  "classesErrOwn": "Kamu guru di kelas ini.",
+  "classesErrGeneric": "Gagal bergabung. Coba lagi.",
+  "classesTodo": "Tugas",
+  "classesDone": "Selesai",
+  "classesNoTasks": "Belum ada tugas.",
+  "classesAllDone": "Semua tugas sudah selesai. Mantap!",
+  "classesKindLesson": "Tonton pelajaran",
+  "classesKindQuiz": "Kerjakan kuis",
+  "classesKindCourse": "Selesaikan kelas",
+  "classesDue": "Tenggat {date}",
+  "classesOverdue": "Lewat tenggat {date}",
+  "classesNoDue": "Tanpa tenggat",
+  "classesScore": "nilai {percent}%",
+  "classesStart": "Kerjakan",
+  "classesOpen": "Buka",
+  "classesMine": "Kelas yang diikuti",
+  "classesLeave": "Keluar",
+  "classesConfirmLeave": "Keluar dari kelas {name}?",
+  "@classesJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@classesDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@classesOverdue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@classesScore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@classesConfirmLeave": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorTitle": "Tanya AI",
+  "tutorSubtitle": "Tutor AI menjawab pertanyaanmu tentang pelajaran ini.",
+  "tutorName": "Tutor Jenius",
+  "tutorYou": "Kamu",
+  "tutorEmpty": "Contoh: \"Kenapa hasilnya dibagi dua?\" atau \"Beri satu contoh soal lagi.\"",
+  "tutorPlaceholder": "Tulis pertanyaanmu…",
+  "tutorThinking": "Sedang berpikir…",
+  "tutorDisclaimer": "Jawaban AI bisa keliru. Cek kembali dengan materi atau tanyakan ke guru di Diskusi.",
+  "tutorExplain": "Jelaskan dengan AI",
+  "tutorErrInvalid": "Pertanyaan tidak valid.",
+  "tutorErrNotSignedIn": "Masuk dulu untuk memakai tutor AI.",
+  "tutorErrNoAccess": "Kamu belum punya akses ke materi ini.",
+  "tutorErrQuota": "Kuota tutor AI hari ini sudah habis. Coba lagi besok.",
+  "tutorErrNotConfigured": "Tutor AI belum diaktifkan.",
+  "tutorErrGeneric": "Tutor AI sedang tidak bisa dihubungi. Coba lagi.",
+  "parentTitle": "Pantauan orang tua",
+  "parentSubtitle": "Lihat perkembangan belajar anak setiap minggu.",
+  "parentCode": "Kode dari anak",
+  "parentCodeHint": "Anak membuat kode 8 karakter di halaman Profil miliknya (berlaku 7 hari).",
+  "parentLink": "Tautkan",
+  "parentLinked": "Berhasil tertaut dengan {name}.",
+  "parentEmpty": "Belum ada anak yang tertaut. Masukkan kode dari akun anak di atas.",
+  "parentErrInvalid": "Kode tidak ditemukan atau sudah kedaluwarsa.",
+  "parentErrOwn": "Itu kode milik akunmu sendiri.",
+  "parentErrGeneric": "Gagal menautkan. Coba lagi.",
+  "parentLastActive": "Terakhir belajar {date}",
+  "parentNeverActive": "Belum pernah belajar",
+  "parentStreak": "Streak",
+  "parentLessonsWeek": "Pelajaran (7 hari)",
+  "parentQuizzesWeek": "Kuis (7 hari)",
+  "parentAvgQuiz": "Rata-rata kuis",
+  "parentCourses": "Kelas yang diikuti",
+  "parentCopySummary": "Salin ringkasan",
+  "parentShareText": "Ringkasan belajar {name} minggu ini di JeniusAcademy: {lessons} pelajaran selesai, {quizzes} kuis, streak {streak} hari.",
+  "parentUnlink": "Lepaskan tautan",
+  "parentConfirmUnlink": "Berhenti memantau {name}?",
+  "parentConfirmUnlinkParent": "Lepaskan {name} sebagai orang tua yang memantau akunmu?",
+  "parentProfileTitle": "Orang tua",
+  "parentProfileHint": "Buat kode, lalu berikan ke orang tua. Mereka memasukkannya di menu Pantauan orang tua untuk melihat ringkasan belajarmu (bukan jawaban atau pesanmu).",
+  "parentCreateCode": "Buat kode untuk orang tua",
+  "parentCodeExpires": "Berlaku sampai {date}",
+  "copied": "Disalin",
+  "@parentLinked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@parentLastActive": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@parentShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lessons": {
+        "type": "int"
+      },
+      "quizzes": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "@parentConfirmUnlink": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@parentConfirmUnlinkParent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@parentCodeExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "availableOffline": "Tersedia offline",
+  "removeDownload": "Hapus unduhan",
+  "offlineBanner": "Kamu sedang offline. Menampilkan data yang tersimpan.",
+  "continueWithGoogle": "Lanjutkan dengan Google",
+  "or": "atau"
+}

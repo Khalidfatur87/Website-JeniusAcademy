@@ -4,6 +4,10 @@ Platform belajar online (SD, SMP, SMA, UTBK) — dibangun ulang dengan **Next.js
 
 Situs statis versi lama (HTML/CSS/JS) masih ada di riwayat git, commit `2614882`.
 
+## Aplikasi Android
+
+Aplikasi Flutter untuk siswa ada di [`mobile/`](mobile/README.md) (memakai Supabase yang sama). Rencana: [`docs/MOBILE_PLAN.md`](docs/MOBILE_PLAN.md).
+
 ## Menjalankan
 
 ```bash
@@ -121,12 +125,14 @@ Isi di Vercel → Settings → Environment Variables (Production). Tanpa variabe
 
 | Variabel | Untuk | Catatan |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Tutor AI | Dari console.anthropic.com. Model `claude-opus-5-5`; batas pertanyaan per siswa per hari di `siteConfig.ai.dailyLimit` (bawaan 20). |
+| `ANTHROPIC_API_KEY` | Tutor AI | Dari console.anthropic.com. Batas pertanyaan per siswa per hari di `siteConfig.ai.dailyLimit` (bawaan 20). |
+| `TUTOR_AI_MODEL` | Tutor AI | ID model yang dipakai, lihat daftar model di console.anthropic.com. Kosong = Tutor AI mati. |
 | `SUPABASE_SECRET_KEY` | Tugas terjadwal (email & push) | Kunci **secret** Supabase (Project Settings → API Keys). Hanya dipakai di server; jangan diberi awalan `NEXT_PUBLIC_`. |
 | `CRON_SECRET` | Tugas terjadwal | String acak; Vercel mengirimkannya otomatis ke route cron. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Email mingguan orang tua (Minggu 18.00 WIB) | Akun resend.com dengan domain terverifikasi, mis. `EMAIL_FROM="JeniusAcademy <laporan@domain-anda.com>"`. |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Pengingat push harian (19.00 WIB) | Buat pasangan kunci: `npx web-push generate-vapid-keys`; `VAPID_SUBJECT="mailto:admin@domain-anda.com"`. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | CAPTCHA login, daftar & lupa kata sandi | Site key Cloudflare Turnstile (gratis). **Urutan aktivasi:** isi variabel ini & deploy dulu, baru aktifkan CAPTCHA di Supabase (Authentication → Attack Protection → Turnstile + secret key). Jika urutannya terbalik, semua login gagal. |
+| `FIREBASE_SERVICE_ACCOUNT` | Pengingat push harian ke **aplikasi mobile** (19.00 WIB) | Isi lengkap file JSON dari Firebase Console → Project settings → Service accounts → *Generate new private key*. **Rahasia.** Butuh juga `CRON_SECRET` & `SUPABASE_SECRET_KEY`. |
 
 Jadwal cron ada di `vercel.json`.
 

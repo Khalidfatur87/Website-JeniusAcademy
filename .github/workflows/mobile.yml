@@ -1,0 +1,95 @@
+name: Mobile (Flutter)
+
+# Hanya berjalan jika kode aplikasi mobile atau kasus uji bersama berubah.
+on:
+  push:
+    paths:
+      - "mobile/**"
+      - "shared/**"
+      - ".github/workflows/mobile.yml"
+  pull_request:
+    paths:
+      - "mobile/**"
+      - "shared/**"
+      - ".github/workflows/mobile.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          # Android lint (AGP 9) butuh Java 21; Java 17 gagal di lintVitalAnalyzeRelease.
+          java-version: 21
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+      # Konfigurasi Supabase dari GitHub → Settings → Secrets and variables → Actions.
+      # Dibaca dari tab Variables; jika tidak ada, dari tab Secrets (nama sama).
+      - name: Tulis env.json
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL }}
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          missing=""
+          [ -n "$SUPABASE_URL" ] || missing="$missing SUPABASE_URL"
+          [ -n "$SUPABASE_PUBLISHABLE_KEY" ] || missing="$missing SUPABASE_PUBLISHABLE_KEY"
+          if [ -n "$missing" ]; then
+            echo "::warning title=Supabase belum dikonfigurasi::Belum diisi:$missing. APK hanya menampilkan layar 'Aplikasi belum dikonfigurasi'."
+          else
+            echo "::notice title=Supabase terkonfigurasi::SUPABASE_URL dan SUPABASE_PUBLISHABLE_KEY terisi."
+          fi
+          jq -n --arg u "$SUPABASE_URL" --arg k "$SUPABASE_PUBLISHABLE_KEY" --arg s "${SITE_URL:-https://example.com}" \
+            --arg g "$GOOGLE_WEB_CLIENT_ID" \
+            '{SUPABASE_URL: $u, SUPABASE_PUBLISHABLE_KEY: $k, SITE_URL: $s, GOOGLE_WEB_CLIENT_ID: $g}' > env.json
+
+      # Kunci tanda tangan release (opsional) dari Secrets. Tanpa ini APK ditandatangani
+      # kunci debug runner, sehingga tidak bisa dipasang menimpa APK dari build lain.
+      - name: Siapkan keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storeFile=app/upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+
+      - run: flutter build apk --release --dart-define-from-file=env.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeniusacademy-apk
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14

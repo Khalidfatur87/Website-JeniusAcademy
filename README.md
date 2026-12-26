@@ -1,25 +1,87 @@
 # JeniusAcademy
 
-Platform belajar online (SD, SMP, SMA, UTBK) — dibangun ulang dengan **Next.js 16** (App Router), TypeScript, Tailwind CSS 4, `next-intl` (multibahasa ID/EN), mode gelap bawaan (tanpa library), dan Three.js (`@react-three/fiber`) untuk aksen 3D.
+Platform belajar online untuk siswa **SD, SMP, SMA, dan persiapan UTBK**: video pelajaran, latihan soal, try-out, dan pelacak progres dalam satu tempat. Tersedia dalam bahasa Indonesia dan Inggris.
 
-Situs statis versi lama (HTML/CSS/JS) masih ada di riwayat git, commit `2614882`.
+**Demo:** https://jenius-academy-one.vercel.app
 
-## Aplikasi Android
+![Tampilan beranda JeniusAcademy](https://raw.githubusercontent.com/Khalidfatur87/Website-Portofolio/main/ASSET/porto/JeniusAcademy.webp)
 
-Aplikasi Flutter untuk siswa ada di repo terpisah: [jenius-academy-mobile](https://github.com/Khalidfatur87/jenius-academy-mobile) (memakai Supabase yang sama; migration dan cron notifikasinya tetap di repo ini).
+## Daftar isi
 
-## Menjalankan
+- [Fungsi aplikasi](#fungsi-aplikasi)
+- [Teknologi](#teknologi)
+- [Cara menjalankan](#cara-menjalankan)
+- [Dokumentasi lanjutan](#dokumentasi-lanjutan)
+
+## Fungsi aplikasi
+
+**Untuk siswa**
+
+- Katalog kelas per jenjang dan mata pelajaran, dengan video, catatan, dan file materi.
+- Kuis per kelas yang dinilai di server, lalu **sertifikat** dengan halaman verifikasi publik setelah kelas tuntas.
+- **Try-out UTBK** dengan timer per subtes, pembahasan, dan peringkat.
+- **Tutor AI** untuk bertanya tentang pelajaran dan meminta penjelasan soal yang salah.
+- **Latihan pintar** yang mengulang soal yang pernah salah dengan jeda bertahap.
+- Dasbor progres, streak harian, target mingguan, XP, lencana, dan papan peringkat.
+- Diskusi di setiap pelajaran, kelas live (Zoom/Meet) beserta rekamannya, dan mode sekolah (gabung kelas dengan kode, tugas dan tenggat).
+- Bisa dipasang sebagai aplikasi (PWA), dengan halaman offline dan pengingat belajar.
+
+**Untuk orang tua:** memantau progres anak lewat kode tautan dan menerima laporan email mingguan.
+
+**Untuk guru dan admin:** CMS di `/admin` untuk mengelola kelas, pelajaran, kuis, try-out, kelas live, langganan, pengguna, dan moderasi ulasan, plus statistik per kelas.
+
+Aplikasi Android (Flutter) untuk siswa ada di repo terpisah, [jenius-academy-mobile](https://github.com/Khalidfatur87/jenius-academy-mobile), dan memakai backend Supabase yang sama.
+
+## Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript |
+| Tampilan | Tailwind CSS 4, mode gelap bawaan, Three.js (`@react-three/fiber`, `drei`) untuk aksen 3D |
+| Multibahasa | `next-intl` (ID/EN) |
+| Backend | [Supabase](https://supabase.com): Auth, PostgreSQL (RLS + fungsi RPC), Storage |
+| Tutor AI | Claude API (`@anthropic-ai/sdk`) |
+| Notifikasi | Web Push (`web-push`), Firebase Cloud Messaging (mobile), email via Resend |
+| Pengujian | Vitest, ESLint, `tsc` |
+| Hosting & CI | Vercel (region Singapura, cron terjadwal), GitHub Actions |
+
+## Cara menjalankan
+
+**Prasyarat:** Node.js ≥ 20.9 dan sebuah project Supabase (paket Free cukup).
+
+1. Clone repo dan pasang dependensi:
+   ```bash
+   git clone https://github.com/Khalidfatur87/Website-JeniusAcademy.git
+   cd Website-JeniusAcademy
+   npm install
+   ```
+2. Buat file `.env.local` berisi Project URL dan Publishable key dari Supabase:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=...
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+   ```
+3. Terapkan skema database dari `supabase/migrations/` (lihat [Migrasi database](#migrasi-database)).
+4. Jalankan server pengembangan:
+   ```bash
+   npm run dev      # http://localhost:3000 (otomatis redirect ke /id)
+   ```
+
+Perintah lain:
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000  (otomatis redirect ke /id)
-npm run build && npm start
+npm run build && npm start   # build dan jalankan versi produksi
 npm run lint
 npm run typecheck
-npm test         # Vitest: validasi CMS, akses, streak, try-out, tutor AI, gamifikasi, live/.ics, email orang tua, terjemahan ID/EN, dll.
+npm test                     # Vitest: validasi CMS, akses, streak, try-out, tutor AI, gamifikasi, live/.ics, email orang tua, terjemahan ID/EN, dll.
 ```
 
-Butuh Node.js ≥ 20.9.
+Fitur opsional (Tutor AI, email, push, CAPTCHA) butuh variabel lingkungan tambahan; tanpa itu fiturnya dimatikan dengan aman. Lihat [Variabel lingkungan tambahan](#variabel-lingkungan-tambahan-opsional).
+
+---
+
+## Dokumentasi lanjutan
+
+Situs statis versi lama (HTML/CSS/JS) masih ada di riwayat git, commit `2614882`.
 
 ## Yang bisa dikonfigurasi (tanpa menyentuh komponen)
 

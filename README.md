@@ -4,7 +4,7 @@ Platform belajar online untuk siswa **SD, SMP, SMA, dan persiapan UTBK**: video 
 
 **Demo:** https://jenius-academy-one.vercel.app
 
-![Tampilan beranda JeniusAcademy](https://raw.githubusercontent.com/Khalidfatur87/Website-Portofolio/main/ASSET/porto/JeniusAcademy.webp)
+![Tampilan beranda JeniusAcademy](docs/preview.webp)
 
 ## Daftar isi
 

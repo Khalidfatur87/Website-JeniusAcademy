@@ -101,7 +101,7 @@ export const siteConfig = {
     darkMode: true,
     reviewForm: true,
     /** Tombol "Lanjutkan dengan Google". Nyalakan HANYA setelah provider Google diaktifkan di Supabase. */
-    googleLogin: false,
+    googleLogin: true,
     /** Tombol WhatsApp mengambang (hanya tampil jika contact.whatsapp diisi). */
     whatsappButton: true,
     /** Tutor AI di halaman pelajaran & pembahasan kuis. */

@@ -221,10 +221,15 @@ export async function savePlan(input: PlanInput): Promise<ActionResult> {
     active: p.active,
     position: p.position,
   };
-  const { error } = p.id
-    ? await s.sb.from("plans").update(row).eq("id", p.id)
-    : await s.sb.from("plans").insert(row);
-  if (error) return dbError(error);
+  if (p.id) {
+    // Tanpa baris yang berubah (paket sudah dihapus admin lain) → jangan laporkan "Tersimpan".
+    const { data, error } = await s.sb.from("plans").update(row).eq("id", p.id).select("id");
+    if (error) return dbError(error);
+    if (!data?.length) return err("planNotFound");
+  } else {
+    const { error } = await s.sb.from("plans").insert(row);
+    if (error) return dbError(error);
+  }
   refreshSite();
   return { ok: true };
 }

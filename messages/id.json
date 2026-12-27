@@ -572,7 +572,8 @@
       "lessonRequired": "Pilih pelajaran.",
       "planNameRequired": "Nama paket (Bahasa Indonesia) wajib diisi.",
       "monthsInvalid": "Durasi harus 1–36 bulan.",
-      "discountInvalid": "Diskon tidak valid: persen 1–100, nominal 1 sampai harga paket."
+      "discountInvalid": "Diskon tidak valid: persen 1–100, nominal 1 sampai harga paket.",
+      "planNotFound": "Paket tidak ditemukan (mungkin sudah dihapus). Muat ulang halaman."
     },
     "dragToSort": "Seret untuk mengurutkan",
     "materials": {

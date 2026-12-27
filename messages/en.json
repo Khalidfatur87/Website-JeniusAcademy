@@ -572,7 +572,8 @@
       "lessonRequired": "Choose a lesson.",
       "planNameRequired": "Plan name (Indonesian) is required.",
       "monthsInvalid": "Duration must be 1–36 months.",
-      "discountInvalid": "Invalid discount: percent 1–100, amount from 1 up to the plan price."
+      "discountInvalid": "Invalid discount: percent 1–100, amount from 1 up to the plan price.",
+      "planNotFound": "Plan not found (it may have been deleted). Reload the page."
     },
     "dragToSort": "Drag to reorder",
     "materials": {

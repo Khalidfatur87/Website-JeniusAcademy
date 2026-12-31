@@ -11,6 +11,7 @@ const FEATURED_COUNT = 3;
 
 export function TestimonialsSection({ levels }: { levels: Level[] }) {
   const t = useTranslations("testimonials");
+  if (seedReviews.length === 0) return null;
 
   return (
     <section className="section bg-surface-2">

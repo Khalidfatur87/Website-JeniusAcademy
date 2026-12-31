@@ -54,12 +54,15 @@ export const siteConfig = {
     accent: "#6A6BBD",
   },
 
-  /** Kontak. PLACEHOLDER: kosongkan string untuk menyembunyikan baris itu. */
+  /**
+   * Kontak. String kosong = baris itu disembunyikan. Jika semuanya kosong, bagian
+   * kontak di beranda, menu "Kontak", dan FAQ yang menyebutnya ikut hilang.
+   */
   contact: {
-    email: "hello@example.com",
-    phone: "+62 000 0000 0000",
-    whatsapp: "", // contoh: "6281234567890"
-    address: "",
+    email: "" as string,
+    phone: "" as string, // contoh: "+62 812 3456 7890"
+    whatsapp: "" as string, // contoh: "6281234567890"
+    address: "" as string,
   },
 
   /** Sosial media. Kosongkan string untuk menyembunyikan ikon. */
@@ -71,13 +74,11 @@ export const siteConfig = {
     facebook: "",
   },
 
-  /** Angka statistik di beranda. PLACEHOLDER — ganti dengan data asli. */
-  stats: [
-    { value: "10K+", key: "students" },
-    { value: "120+", key: "lessons" },
-    { value: "4", key: "levels" },
-    { value: "4.9/5", key: "rating" },
-  ],
+  /**
+   * Angka statistik di beranda. Kosong = disembunyikan. Isi hanya dengan data asli,
+   * contoh: { value: "250+", key: "students" }.
+   */
+  stats: [] as { value: string; key: "students" | "lessons" | "levels" | "rating" }[],
 
   currency: { code: "IDR", locale: "id-ID" },
 

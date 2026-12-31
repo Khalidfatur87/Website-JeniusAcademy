@@ -97,7 +97,8 @@ Situs statis versi lama (HTML/CSS/JS) masih ada di riwayat git, commit `2614882`
 - **Logo:** taruh file di `public/brand/`, isi `siteConfig.logo.src`. Kosong = wordmark teks.
 - **Warna brand:** `siteConfig.colors` → diterapkan ke seluruh situs lewat CSS variable. Token lain (netral, mode gelap) ada di `src/app/globals.css`.
 - **Bahasa baru:** tambah kode di `locales`/`localeLabels` pada `site.ts`, buat `messages/<kode>.json` (salin `en.json`), dan tambahkan teks `<kode>` di `reviews.ts`. CMS otomatis menampilkan kolom isian untuk bahasa baru.
-- Isi bertanda **PLACEHOLDER** (kontak, pengajar, ulasan, statistik, video, harga) adalah contoh dan harus diganti sebelum rilis.
+- **Kontak, statistik, dan ulasan awal sengaja kosong**: bagiannya di situs disembunyikan sampai diisi dengan data asli.
+- Pengajar, video, dan harga bawaan adalah contoh dan harus diganti sebelum rilis.
 
 ## Backend (Supabase)
 

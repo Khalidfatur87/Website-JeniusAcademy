@@ -35,6 +35,7 @@ export function ReviewsBoard({ formEnabled, levels }: { formEnabled: boolean; le
           onChange={setFilter}
         />
 
+        {visible.length === 0 && <p className="card mt-6 p-6 text-muted">{t("empty")}</p>}
         <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           {visible.map((r) => (
             <li key={r.id}>

@@ -259,6 +259,7 @@
   "reviews": {
     "title": "Student Reviews",
     "subtitle": "Real experiences from our learners.",
+    "empty": "No reviews here yet. Be the first to write one.",
     "formTitle": "Share your experience",
     "name": "Name",
     "namePlaceholder": "Your name",

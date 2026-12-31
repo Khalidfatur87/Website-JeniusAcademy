@@ -3,6 +3,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
+import { hasContact } from "@/lib/contact";
 import { routes } from "@/lib/routes";
 
 const socialIcons: Record<string, IconName> = {
@@ -22,7 +23,7 @@ const columns: { titleKey: "explore" | "account"; links: { href: string; key: Na
       { href: routes.courses, key: "courses" },
       { href: routes.pricing, key: "pricing" },
       { href: routes.reviews, key: "reviews" },
-      { href: routes.contact, key: "contact" },
+      ...(hasContact ? [{ href: routes.contact, key: "contact" as const }] : []),
     ],
   },
   {

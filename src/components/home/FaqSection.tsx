@@ -1,8 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { hasContact } from "@/lib/contact";
 
-const faqs = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
+/** q6 mengarahkan ke bagian kontak, jadi hanya tampil jika kontak diisi. */
+const faqs = (["q1", "q2", "q3", "q4", "q5", "q6"] as const).filter((q) => q !== "q6" || hasContact);
 
 export function FaqSection() {
   const t = useTranslations("faq");

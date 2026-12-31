@@ -1,7 +1,8 @@
+import { hasContact } from "@/lib/contact";
 import { routes } from "@/lib/routes";
 
 /** Menu utama; `key` mengacu ke messages: nav.<key>. */
-export const navLinks = [
+const allLinks = [
   { href: routes.home, key: "home" },
   { href: routes.courses, key: "courses" },
   { href: routes.tryouts, key: "tryouts" },
@@ -10,6 +11,9 @@ export const navLinks = [
   { href: routes.reviews, key: "reviews" },
   { href: routes.contact, key: "contact" },
 ] as const;
+
+/** Menu "Kontak" hanya tampil jika bagian kontaknya ada. */
+export const navLinks = allLinks.filter(({ key }) => key !== "contact" || hasContact);
 
 /** Link dengan anchor (#) tidak pernah ditandai aktif. */
 export function isActiveHref(href: string, pathname: string) {

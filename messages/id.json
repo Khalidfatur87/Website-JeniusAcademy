@@ -259,6 +259,7 @@
   "reviews": {
     "title": "Ulasan Siswa",
     "subtitle": "Pengalaman nyata dari para pelajar kami.",
+    "empty": "Belum ada ulasan di sini. Jadilah yang pertama menulisnya.",
     "formTitle": "Bagikan pengalamanmu",
     "name": "Nama",
     "namePlaceholder": "Nama kamu",

@@ -1,6 +1,9 @@
 import { siteConfig } from "@/config/site";
 import { routes } from "./routes";
 
+/** Ada kontak yang diisi → bagian kontak di beranda tampil. */
+export const hasContact = Object.values(siteConfig.contact).some(Boolean);
+
 /** Tautan WhatsApp dengan pesan terisi, atau null jika nomor belum diatur. */
 export function whatsappLink(text?: string): string | null {
   const num = siteConfig.contact.whatsapp.replace(/\D/g, "");
@@ -10,9 +13,9 @@ export function whatsappLink(text?: string): string | null {
 
 /**
  * Cara menghubungi admin untuk berlangganan secara manual (pembayaran online mati / belum ada paket):
- * WhatsApp → email → bagian kontak di beranda.
+ * WhatsApp → email → bagian kontak di beranda. Null jika tidak ada kontak sama sekali.
  */
-export function subscribeContact(message: string): { href: string; external: boolean } {
+export function subscribeContact(message: string): { href: string; external: boolean } | null {
   const wa = whatsappLink(message);
   if (wa) return { href: wa, external: true };
   const { email } = siteConfig.contact;
@@ -22,5 +25,5 @@ export function subscribeContact(message: string): { href: string; external: boo
       external: true,
     };
   }
-  return { href: routes.contact, external: false };
+  return hasContact ? { href: routes.contact, external: false } : null;
 }

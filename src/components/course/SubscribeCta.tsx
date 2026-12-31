@@ -46,7 +46,7 @@ export function SubscribeCta({
         <Link href={routes.checkout(level.id)} className={btn}>
           {t("subscribe")}
         </Link>
-      ) : contact.external ? (
+      ) : !contact ? null : contact.external ? (
         <a href={contact.href} target="_blank" rel="noopener noreferrer" className={btn}>
           <Icon name={contact.href.startsWith("https://wa.me") ? "whatsapp" : "mail"} size={16} />
           {t("subscribe")}

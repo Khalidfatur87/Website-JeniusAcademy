@@ -25,6 +25,7 @@ function contactItems(): Item[] {
 export function ContactSection() {
   const t = useTranslations("contact");
   const items = contactItems();
+  if (items.length === 0) return null;
 
   return (
     <section id="contact" className="section scroll-mt-20 bg-surface-2">

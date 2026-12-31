@@ -1,9 +1,10 @@
 import { useTranslations } from "next-intl";
 import { siteConfig } from "@/config/site";
 
-/** Angka statistik (PLACEHOLDER di siteConfig.stats). */
+/** Angka statistik (siteConfig.stats); kosong = tidak tampil. */
 export function StatsStrip() {
   const t = useTranslations("stats");
+  if (siteConfig.stats.length === 0) return null;
 
   return (
     <div className="container-page pb-10">

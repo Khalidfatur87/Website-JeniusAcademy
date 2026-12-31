@@ -24,6 +24,7 @@ Platform belajar online untuk siswa **SD, SMP, SMA, dan persiapan UTBK**: video 
 - **Latihan pintar** yang mengulang soal yang pernah salah dengan jeda bertahap.
 - Dasbor progres, streak harian, target mingguan, XP, lencana, dan papan peringkat.
 - Diskusi di setiap pelajaran, kelas live (Zoom/Meet) beserta rekamannya, dan mode sekolah (gabung kelas dengan kode, tugas dan tenggat).
+- **Langganan dengan pembayaran online** (Midtrans); akses kelas terbuka otomatis setelah lunas. Demo memakai mode uji coba, jadi tidak ada uang asli yang ditagih.
 - Bisa dipasang sebagai aplikasi (PWA), dengan halaman offline dan pengingat belajar.
 
 **Untuk orang tua:** memantau progres anak lewat kode tautan dan menerima laporan email mingguan.
@@ -41,6 +42,7 @@ Aplikasi Android (Flutter) untuk siswa ada di repo terpisah, [jenius-academy-mob
 | Multibahasa | `next-intl` (ID/EN) |
 | Backend | [Supabase](https://supabase.com): Auth, PostgreSQL (RLS + fungsi RPC), Storage |
 | Tutor AI | Claude API (`@anthropic-ai/sdk`) |
+| Pembayaran | [Midtrans](https://midtrans.com) Snap (mode Sandbox) |
 | Notifikasi | Web Push (`web-push`), Firebase Cloud Messaging (mobile), email via Resend |
 | Pengujian | Vitest, ESLint, `tsc` |
 | Hosting & CI | Vercel (region Singapura, cron terjadwal), GitHub Actions |
@@ -72,10 +74,10 @@ Perintah lain:
 npm run build && npm start   # build dan jalankan versi produksi
 npm run lint
 npm run typecheck
-npm test                     # Vitest: validasi CMS, akses, streak, try-out, tutor AI, gamifikasi, live/.ics, email orang tua, terjemahan ID/EN, dll.
+npm test                     # Vitest: validasi CMS, akses, streak, try-out, tutor AI, gamifikasi, pembayaran, live/.ics, email orang tua, terjemahan ID/EN, dll.
 ```
 
-Fitur opsional (Tutor AI, email, push, CAPTCHA) butuh variabel lingkungan tambahan; tanpa itu fiturnya dimatikan dengan aman. Lihat [Variabel lingkungan tambahan](#variabel-lingkungan-tambahan-opsional).
+Fitur opsional (pembayaran, Tutor AI, email, push, CAPTCHA) butuh variabel lingkungan tambahan; tanpa itu fiturnya dimatikan dengan aman. Lihat [Variabel lingkungan tambahan](#variabel-lingkungan-tambahan-opsional).
 
 ---
 
@@ -108,7 +110,7 @@ Akun, progres belajar, dan ulasan memakai **Supabase** (paket Free cukup).
    ```
 2. Terapkan skema database: lihat **Migrasi database** di bawah (tabel + RLS + trigger profil ada di `supabase/migrations/`).
 3. Authentication → URL Configuration: isi **Site URL** dan tambahkan `http://localhost:3000/**` (serta URL produksi) ke **Redirect URLs**.
-4. (Opsional) Login Google: aktifkan provider Google di Authentication → Providers, lalu set `features.googleLogin: true` di `src/config/site.ts` (tombolnya disembunyikan secara default).
+4. (Opsional) Login Google: aktifkan provider Google di Authentication → Providers. Tombolnya tampil karena `features.googleLogin: true` di `src/config/site.ts`; ubah ke `false` jika provider belum diaktifkan.
 
 Perilaku: tamu menyimpan progres di `localStorage`; setelah login progres masuk ke akun (progres lokal digabung sekali). Ulasan baru berstatus **menunggu persetujuan** — setujui di CMS → Ulasan.
 Kode: `src/lib/auth.ts`, `progress.ts`, `user-reviews.ts`, `src/lib/supabase/`, `src/proxy.ts` (bahasa + refresh sesi), `src/app/[locale]/auth/callback`.
@@ -129,7 +131,10 @@ Alur: siswa menekan **Berlangganan** → pilih paket di `/checkout/<jenjang>` �
 | env `MIDTRANS_SERVER_KEY` | server key dari lingkungan yang sama dengan `mode`; izin Snap Checkout = Write, Core API = Read. **Rahasia** |
 | env `SUPABASE_SECRET_KEY` | dipakai server untuk mencatat pesanan |
 
-- Mode `sandbox` membuka akses sungguhan dengan uang simulasi, jadi hanya untuk uji coba / portofolio. Simulator: https://docs.midtrans.com/docs/testing-payment-on-sandbox
+- Mode `sandbox` membuka akses sungguhan dengan uang simulasi, jadi hanya untuk uji coba / portofolio. Tampilannya diberi label "Mode uji coba".
+- Mencoba bayar: pilih Virtual Account BCA di halaman bayar, salin nomornya, lalu **Inquire** → **Pay** di [simulator BCA](https://simulator.sandbox.midtrans.com/bca/va/index). Simulator bank lain ada di [dokumentasi Midtrans](https://docs.midtrans.com/docs/testing-payment-on-sandbox). Pakai akun siswa, karena super admin selalu bisa membuka semua kelas.
+- Beralih ke uang asli: aktifkan akun Production di Midtrans, ganti `MIDTRANS_SERVER_KEY` dengan kunci Production, ubah `payments.mode` ke `production`, lalu deploy ulang.
+- Alamat notifikasi dikirim di setiap pesanan, jadi tidak perlu diisi di dashboard Midtrans.
 - Pengembalian dana mengubah status pesanan menjadi `refunded`, tetapi akses siswa dicabut manual di CMS → Langganan.
 - Di localhost, Midtrans tidak bisa mengirim notifikasi; status dicek dari halaman hasil.
 - Kode: `src/lib/midtrans.ts`, `src/lib/payments.ts`, `src/app/api/payments/`, `src/components/checkout/`.
@@ -204,7 +209,8 @@ Isi di Vercel → Settings → Environment Variables (Production). Tanpa variabe
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Tutor AI | Dari console.anthropic.com. Batas pertanyaan per siswa per hari di `siteConfig.ai.dailyLimit` (bawaan 20). |
 | `TUTOR_AI_MODEL` | Tutor AI | ID model yang dipakai, lihat daftar model di console.anthropic.com. Kosong = Tutor AI mati. |
-| `SUPABASE_SECRET_KEY` | Tugas terjadwal (email & push) | Kunci **secret** Supabase (Project Settings → API Keys). Hanya dipakai di server; jangan diberi awalan `NEXT_PUBLIC_`. |
+| `MIDTRANS_SERVER_KEY` | Pembayaran online | Lihat [Pembayaran online](#pembayaran-online-midtrans). **Rahasia.** Butuh juga `SUPABASE_SECRET_KEY`. |
+| `SUPABASE_SECRET_KEY` | Pembayaran & tugas terjadwal (email & push) | Kunci **secret** Supabase (Project Settings → API Keys). Hanya dipakai di server; jangan diberi awalan `NEXT_PUBLIC_`. |
 | `CRON_SECRET` | Tugas terjadwal | String acak; Vercel mengirimkannya otomatis ke route cron. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Email mingguan orang tua (Minggu 18.00 WIB) | Akun resend.com dengan domain terverifikasi, mis. `EMAIL_FROM="JeniusAcademy <laporan@domain-anda.com>"`. |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Pengingat push harian (19.00 WIB) | Buat pasangan kunci: `npx web-push generate-vapid-keys`; `VAPID_SUBJECT="mailto:admin@domain-anda.com"`. |
@@ -272,6 +278,7 @@ src/components/
   home/                  satu file per section beranda (Hero, Benefits, Levels, Faq, Contact, ...)
   course/                CourseCard, CourseCatalog, CourseHero, CourseMeta, CourseProgress, LessonList, LessonControls
   pricing/               PricingCard
+  checkout/              CheckoutForm, OrderStatus, SandboxNotice
   review/                ReviewCard, ReviewsBoard, ReviewForm
   admin/                 CMS: CourseForm, LessonsEditor, QuizEditor, LevelsEditor, UsersTable, ReviewsModeration
   auth/                  AuthShell, AuthForm, PasswordField, PasswordStrength, GoogleButton
@@ -279,6 +286,7 @@ src/components/
 src/config/              konfigurasi situs + ulasan awal (konten kelas ada di database)
 src/i18n/                routing, navigasi, request config next-intl
 src/lib/                 routes, content (tipe), content-server, cms/, course-utils, validation (murni), hooks, theme, store localStorage, format
+src/app/api/             route server: payments/ (Midtrans), tutor/, cron/
 src/proxy.ts             deteksi & redirect bahasa
 messages/                terjemahan
 ```

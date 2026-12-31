@@ -1094,7 +1094,18 @@
     "rank": "Rank {rank}",
     "you": "you",
     "xp": "{xp} XP",
-    "howToEarn": "XP: lesson done 10, correct quiz answer 2, correct practice 3, certificate 50, mock exam 30. Prefer not to appear?",
+    "yourPosition": "Your position",
+    "notRanked": "Not in the top 50 here yet",
+    "startLearning": "Start learning",
+    "howToEarn": "How to earn XP",
+    "earn": {
+      "lesson": "Finish a lesson",
+      "quizCorrect": "Correct quiz answer",
+      "practiceCorrect": "Correct practice answer",
+      "tryout": "Take a mock exam",
+      "certificate": "Earn a certificate"
+    },
+    "hideMe": "Prefer not to appear?",
     "privacy": "Change it in your profile"
   },
   "gamification": {

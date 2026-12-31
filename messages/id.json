@@ -1094,7 +1094,18 @@
     "rank": "Peringkat {rank}",
     "you": "kamu",
     "xp": "{xp} XP",
-    "howToEarn": "XP: pelajaran selesai 10, jawaban kuis benar 2, latihan benar 3, sertifikat 50, try-out 30. Tidak ingin tampil?",
+    "yourPosition": "Posisi kamu",
+    "notRanked": "Belum masuk 50 besar di sini",
+    "startLearning": "Mulai belajar",
+    "howToEarn": "Cara mendapat XP",
+    "earn": {
+      "lesson": "Selesaikan pelajaran",
+      "quizCorrect": "Jawaban kuis benar",
+      "practiceCorrect": "Jawaban latihan benar",
+      "tryout": "Kerjakan try-out",
+      "certificate": "Dapatkan sertifikat"
+    },
+    "hideMe": "Tidak ingin tampil?",
     "privacy": "Atur di profil"
   },
   "gamification": {

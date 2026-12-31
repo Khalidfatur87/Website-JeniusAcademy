@@ -9,7 +9,7 @@ export function whatsappLink(text?: string): string | null {
 }
 
 /**
- * Cara menghubungi admin untuk berlangganan (pembayaran otomatis belum ada):
+ * Cara menghubungi admin untuk berlangganan secara manual (pembayaran online mati / belum ada paket):
  * WhatsApp → email → bagian kontak di beranda.
  */
 export function subscribeContact(message: string): { href: string; external: boolean } {

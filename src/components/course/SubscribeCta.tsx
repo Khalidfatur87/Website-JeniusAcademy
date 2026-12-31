@@ -4,19 +4,22 @@ import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/Icon";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/lib/auth";
+import { siteConfig } from "@/config/site";
 import { subscribeContact } from "@/lib/contact";
 import { tr, type Level } from "@/lib/content";
 import { routes } from "@/lib/routes";
 
 /**
- * Ajakan berlangganan. Pembayaran otomatis belum ada: siswa menghubungi admin,
- * lalu super admin mengaktifkan akses di CMS → Langganan.
+ * Ajakan berlangganan → halaman pembayaran. Jika pembayaran online dimatikan
+ * (siteConfig.payments), siswa menghubungi admin, lalu super admin mengaktifkan
+ * akses di CMS → Langganan.
  */
 export function SubscribeCta({
   level,
   compact,
   hidePlans,
   primary = true,
+  manual = siteConfig.payments.mode === "off",
 }: {
   level: Level;
   /** Tombol bertumpuk selebar kolom. */
@@ -24,6 +27,8 @@ export function SubscribeCta({
   /** Sembunyikan tautan "Lihat paket" (mis. di halaman paket itu sendiri). */
   hidePlans?: boolean;
   primary?: boolean;
+  /** Hubungi admin, bukan bayar online (mis. jenjang belum punya paket). */
+  manual?: boolean;
 }) {
   const t = useTranslations("access");
   const locale = useLocale();
@@ -37,7 +42,11 @@ export function SubscribeCta({
 
   return (
     <div className={compact ? "space-y-2" : "flex flex-col gap-2 sm:flex-row"}>
-      {contact.external ? (
+      {!manual ? (
+        <Link href={routes.checkout(level.id)} className={btn}>
+          {t("subscribe")}
+        </Link>
+      ) : contact.external ? (
         <a href={contact.href} target="_blank" rel="noopener noreferrer" className={btn}>
           <Icon name={contact.href.startsWith("https://wa.me") ? "whatsapp" : "mail"} size={16} />
           {t("subscribe")}

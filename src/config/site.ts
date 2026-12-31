@@ -95,6 +95,15 @@ export const siteConfig = {
    */
   ai: { dailyLimit: 20 },
 
+  /**
+   * Pembayaran online (Midtrans). Butuh env MIDTRANS_SERVER_KEY dan SUPABASE_SECRET_KEY di server.
+   * - "sandbox": UJI COBA — uang simulasi, tetapi akses tetap terbuka. Siapa pun bisa
+   *   "membayar" dengan simulator, jadi jangan dipakai untuk jualan sungguhan.
+   * - "production": uang asli (server key harus dari lingkungan Production).
+   * - "off": tombol Berlangganan menghubungi admin, akses diberikan manual di CMS.
+   */
+  payments: { mode: "sandbox" as "sandbox" | "production" | "off" },
+
   /** Saklar fitur. */
   features: {
     threeD: true, // scene 3D di beranda & kartu miring

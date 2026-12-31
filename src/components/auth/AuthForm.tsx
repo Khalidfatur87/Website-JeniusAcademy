@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useAuth, type AuthFailure } from "@/lib/auth";
 import { routes } from "@/lib/routes";
+import { safeNext } from "@/lib/safe-redirect";
 import {
   validateAuth,
   type AuthErrors,
@@ -50,6 +51,10 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
   const creating = mode === "register" || mode === "reset";
 
+  /** Tujuan setelah masuk: `?next=/<bahasa>/…` (mis. dari halaman pembayaran), atau daftar kelas. */
+  const nextPath = () =>
+    safeNext(new URLSearchParams(window.location.search).get("next"), locale, `/${locale}${routes.courses}`);
+
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
     if (busy) return;
@@ -84,12 +89,13 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         const res = await auth.signUp({ name, email, password: values.password }, locale, token);
         if (res.error) return setFailure(res.error);
         if (res.needsConfirmation) return setNotice(t("checkEmail"));
-        return router.push(routes.courses);
+        return router.push(nextPath().slice(locale.length + 1));
       }
 
       const { error } = await auth.signIn({ email, password: values.password }, token);
       if (error) return setFailure(error);
-      router.push(routes.courses);
+      // Router menambahkan awalan bahasa sendiri.
+      router.push(nextPath().slice(locale.length + 1));
     } finally {
       setBusy(false);
       if (needsCaptcha) setCaptchaRound((n) => n + 1);
@@ -99,7 +105,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const google = async () => {
     setFailure(null);
     setNotice("");
-    const { error } = await auth.signInWithGoogle(locale);
+    const { error } = await auth.signInWithGoogle(locale, nextPath());
     if (error) setFailure(error);
   };
 

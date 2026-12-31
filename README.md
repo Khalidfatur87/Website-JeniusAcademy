@@ -117,11 +117,26 @@ Storage (dibuat otomatis oleh migration `*_learning_features.sql`): bucket publi
 
 ## Langganan & akses berbayar
 
-Pembayaran online **belum** ada. Alurnya manual:
+Jenjang dengan harga > 0 (CMS → Jenjang & harga) adalah jenjang berbayar. Paketnya diatur di CMS → Paket & diskon.
 
-1. Jenjang dengan harga > 0 (CMS → Jenjang & harga) adalah jenjang berbayar.
-2. Siswa menekan **Berlangganan** → terbuka WhatsApp (jika `contact.whatsapp` diisi), atau email, atau bagian kontak.
-3. Setelah siswa membayar, super admin membuka **CMS → Langganan**, memilih pengguna, jenjang, dan durasi (1/3/6/12 bulan atau tanpa batas). Memberi akses lagi saat masih aktif = memperpanjang dari tanggal berakhir.
+### Pembayaran online (Midtrans)
+
+Alur: siswa menekan **Berlangganan** → pilih paket di `/checkout/<jenjang>` → server menghitung harga dan membuat pesanan (tabel `orders`) → halaman bayar Midtrans → Midtrans memberi tahu `/api/payments/notification` → server **menanyakan status langsung ke Midtrans** → akses terbuka (`settle_order`). Halaman hasil juga memeriksa status, jadi akses tetap terbuka walau notifikasi terlambat.
+
+| Pengaturan | Isi |
+|---|---|
+| `payments.mode` di `src/config/site.ts` | `sandbox` (uji coba, uang simulasi), `production` (uang asli), `off` (manual) |
+| env `MIDTRANS_SERVER_KEY` | server key dari lingkungan yang sama dengan `mode`; izin Snap Checkout = Write, Core API = Read. **Rahasia** |
+| env `SUPABASE_SECRET_KEY` | dipakai server untuk mencatat pesanan |
+
+- Mode `sandbox` membuka akses sungguhan dengan uang simulasi, jadi hanya untuk uji coba / portofolio. Simulator: https://docs.midtrans.com/docs/testing-payment-on-sandbox
+- Pengembalian dana mengubah status pesanan menjadi `refunded`, tetapi akses siswa dicabut manual di CMS → Langganan.
+- Di localhost, Midtrans tidak bisa mengirim notifikasi; status dicek dari halaman hasil.
+- Kode: `src/lib/midtrans.ts`, `src/lib/payments.ts`, `src/app/api/payments/`, `src/components/checkout/`.
+
+### Manual
+
+Super admin bisa memberi akses kapan saja di **CMS → Langganan**: pilih pengguna, jenjang, dan durasi (1/3/6/12 bulan atau tanpa batas). Memberi akses lagi saat masih aktif = memperpanjang dari tanggal berakhir. Dengan `payments.mode: "off"`, tombol **Berlangganan** membuka WhatsApp (jika `contact.whatsapp` diisi), atau email, atau bagian kontak.
 
 Aturan akses (dijaga di database, fungsi `has_course_access` / `has_lesson_access`):
 

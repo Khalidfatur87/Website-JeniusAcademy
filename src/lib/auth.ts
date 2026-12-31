@@ -217,11 +217,11 @@ async function signIn(v: { email: string; password: string }, captchaToken?: str
   });
 }
 
-async function signInWithGoogle(locale: string): Promise<AuthResult> {
+async function signInWithGoogle(locale: string, next = `/${locale}/courses`): Promise<AuthResult> {
   return guarded(async () => {
     const { error } = await getClient().auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: callbackUrl(locale, `/${locale}/courses`) },
+      options: { redirectTo: callbackUrl(locale, next) },
     });
     return error ? { error: mapError(error) } : {};
   });

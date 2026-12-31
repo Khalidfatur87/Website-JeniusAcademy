@@ -3,6 +3,8 @@ export const routes = {
   home: "/",
   courses: "/courses",
   pricing: "/pricing",
+  checkout: (levelId: string) => `/checkout/${levelId}`,
+  checkoutStatus: (orderId: string) => `/checkout/status/${orderId}`,
   reviews: "/reviews",
   login: "/login",
   register: "/register",
